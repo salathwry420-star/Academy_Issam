@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أكاديمية عصام | Excel الاحترافية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════════ GENERIC MODAL (تُستخدم لأدوات التقريب/الحاسبة المالية/فحص الأخطاء) ══════════════ -->
+<div class="modal-overlay" id="genericModal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box" id="genericModalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="genericModalContent"></div>
+  </div>
+</div>
+
+<div id="particles"></div>
+<div class="prog-line" id="prog"></div>
+
+<header>
+<div class="hdr">
+  <a class="logo" href="#">
+    <div class="logo-box">X</div>
+    <div class="logo-text">
+      <span class="logo-main">أكاديمية عصام</span>
+      <span class="logo-sub">في إكسل، احترف</span>
+    </div>
+  </a>
+</div>
+</header>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🏆 أكاديمية عصام • المرجع الأول لتحليل البيانات بالعربية</div>
+    <h1><span class="shimmer-text">أتقن Excel</span><br><span class="typing-text" id="typingEl"></span><span class="typing-cursor">|</span></h1>
+    <p class="hero-sub">مرجعك <strong style="color:var(--txt);font-weight:800;">الشامل</strong> لتعلم <strong style="color:var(--acc);">أكثر من 70 دالة Excel</strong> بشرح مرئي <strong style="color:var(--txt);font-weight:800;">حقيقي</strong>، مع <strong style="color:var(--acc2);">تمارين تفاعلية فورية</strong>، وجداول <strong style="color:var(--acc4);">Pivot Table</strong> و<strong style="color:var(--acc4);">Power Query</strong> — كل شيء <strong style="color:var(--txt);font-weight:800;">بالعربية</strong> وبأسلوب <strong style="color:var(--acc);">احترافي</strong> بالكامل</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="ST('prac')">✅ ابدأ التمارين الآن</button>
+      <button class="btn-secondary" onclick="ST('fn')">⚡ استعرض الدوال</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-n" data-target="70">0</div><div class="stat-l">دالة مشروحة</div></div>
+      <div class="stat"><div class="stat-n" data-target="50">0</div><div class="stat-l">سؤال اختبار</div></div>
+      <div class="stat"><div class="stat-n" data-target="4">0</div><div class="stat-l">أقسام رئيسية</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+<div class="tabs-bar">
+  <button class="tb active" onclick="ST('tips')" id="tab-tips">🌟 كلمة ختامية</button>
+  <button class="tb" onclick="ST('prac')" id="tab-prac">✅ تمارين وتحقق</button>
+  <button class="tb" onclick="ST('fn')" id="tab-fn">⚡ الدوال (70+)</button>
+  <button class="tb" onclick="ST('pv')" id="tab-pv">📊 Pivot Table</button>
+  <button class="tb" onclick="ST('pq')" id="tab-pq">🔄 Power Query</button>
+  <button class="tb" onclick="ST('qz')" id="tab-qz">🎯 اختبر نفسك</button>
+  <button class="tb" onclick="ST('dash')" id="tab-dash">📈 لوحة التحكم المالية</button>
+</div>
+
+<!-- ══════════════ صفحة الكلمة الختامية / النصيحة والدعاء (مستقلة، أول تبويب) ══════════════ -->
+<div class="sec active" id="sec-tips">
+  <section class="closing-section" style="border-top:none;padding-top:10px;">
+    <div class="closing-glow"></div>
+    <div class="closing-inner">
+      <div class="closing-badge">🌟 كلمة أخيرة</div>
+      <h2 class="closing-title">مهما كانت نقطة انطلاقك... لا تتوقف عن التعلم</h2>
+      <p class="closing-text">
+        كل خبير في Excel اليوم كان يوماً ما يخلط بين VLOOKUP وHLOOKUP، ويحدّق في رسالة #N/A بلا فهم.
+        الفرق الوحيد بينه وبين غيره أنه استمر خطوة إضافية بعد كل خطأ. لا تقارن بداياتك بنهايات الآخرين،
+        وثق أن كل تمرين تحلّه هنا — صح كان أو خطأ — يقرّبك خطوة من أن تكون المحلل الذي يعتمد عليه فريقه بثقة.
+      </p>
+      <div class="closing-cards">
+        <div class="closing-card">
+          <div class="cc-ico">🧩</div>
+          <div class="cc-t">ابدأ صغيراً</div>
+          <div class="cc-d">أتقن SUM وIF جيداً قبل الانتقال لما هو أعقد. الأساس المتين هو ما يحمل كل شيء فوقه لاحقاً.</div>
+        </div>
+        <div class="closing-card">
+          <div class="cc-ico">🔁</div>
+          <div class="cc-t">كرر ولا تحفظ</div>
+          <div class="cc-d">الهدف ليس حفظ صيغة، بل فهم متى تستخدمها. طبّق كل دالة على بياناتك الخاصة، لا على المثال فقط.</div>
+        </div>
+        <div class="closing-card">
+          <div class="cc-ico">💡</div>
+          <div class="cc-t">الخطأ جزء من الطريق</div>
+          <div class="cc-d">كل رسالة خطأ في Excel هي درس مجاني. لا تُغلقها بسرعة — اقرأها، وافهم سببها الحقيقي.</div>
+        </div>
+        <div class="closing-card">
+          <div class="cc-ico">🎯</div>
+          <div class="cc-t">التطبيق العملي أهم من الكمال</div>
+          <div class="cc-d">لا تنتظر أن "تتقن كل شيء" قبل أن تبدأ العمل على ملف حقيقي. الإتقان يأتي أثناء التطبيق لا قبله.</div>
+        </div>
+      </div>
+      <p class="closing-dua">
+        🤲 إن استفدت من هذا العمل ولو بشيء بسيط، فلا تنسونا من دعائكم الصالح.<br>
+        نسأل الله أن ينفع به كل من قرأه وتعلّم منه.
+      </p>
+      <p class="closing-thanks">شكراً لثقتكم، ونتمنى لكم رحلة تعلّم موفّقة 🌱</p>
+      <button class="btn-primary" style="margin-top:1.6rem;" onclick="ST('prac')">✅ ابدأ التمارين الآن</button>
+    </div>
+  </section>
+</div>
+<!-- end sec-tips -->
+
+<!-- ══════════════ PRACTICE & VERIFY SECTION ══════════════ -->
+<div class="sec" id="sec-prac">
+  <div style="text-align:center;margin-bottom:1.2rem;">
+    <h2 style="font-family:'Tajawal',sans-serif;font-size:1.8rem;font-weight:900;margin-bottom:.5rem;">✅ تمارين وتحقق</h2>
+    <p style="color:var(--muted);font-size:.88rem;">سؤال واضح في كل مرة — اكتب إجابتك وستظهر أيقونة صح ✅ أو خطأ ❌ بجانب زر التحقق فوراً. تحتاج مساعدة؟ اضغط زر "مساعدة" ليظهر لك الحل خطوة بخطوة.</p>
+  </div>
+
+  <div class="prac-stats">
+    <div class="prac-stat"><span id="pracIdxLbl">1</span> / <span id="pracTotalLbl">200</span><div class="prac-stat-l">السؤال الحالي</div></div>
+    <div class="prac-stat"><span id="pracScoreLbl">0</span><div class="prac-stat-l">إجابات صحيحة</div></div>
+    <div class="prac-stat"><span id="pracAttemptLbl">0</span><div class="prac-stat-l">محاولات</div></div>
+  </div>
+  <div class="prac-progress-track"><div class="prac-progress-fill" id="pracProgFill"></div></div>
+
+  <div class="practice-card prac-main-card" id="pracCard">
+    <div class="prac-cat-badge" id="pracCatBadge"></div>
+    <div class="practice-q" id="pracQ"></div>
+    <div class="xl-formula-bar" id="pracFormulaBar" style="display:none;"><span class="fx">fx</span><span class="formula-txt" id="pracFormulaTxt"></span></div>
+    <div id="pracSheetWrap"></div>
+    <div class="practice-row" style="position:relative;">
+      <input type="text" id="pracInput" placeholder="اكتب = ثم حرفاً لرؤية اقتراحات الدوال (مثال: =S)..." dir="ltr" autocomplete="off">
+      <button class="qz-btn" id="pracCheckBtn" onclick="pracCheck()">✓ تحقق</button>
+      <span class="prac-live-icon" id="pracLiveIcon" onclick="pracIconClick()" title="اضغط لمسح الإجابة إن كانت خاطئة"></span>
+      <div class="ac-dropdown" id="pracAC" style="display:none;"></div>
+    </div>
+    <div class="param-tooltip" id="pracParamTip" style="display:none;"></div>
+    <div class="practice-fb" id="pracFb"></div>
+    <div class="practice-help" id="pracHelpBox"></div>
+    <div class="qz-nav" style="margin-top:1rem;">
+      <button class="qz-btn sec" id="pracPrevBtn" onclick="pracPrev()">◀ السابق</button>
+      <button class="qz-btn sec" id="pracHelpBtn" onclick="pracHelp()">🆘 مساعدة</button>
+      <button class="qz-btn" id="pracNextBtn" onclick="pracNext()">التالي ▶</button>
+    </div>
+  </div>
+
+  <!-- ══════ آلة حاسبة علمية تفاعلية — كل زر فعلي وحقيقي ══════ -->
+  <div class="practice-card sci-calc-card" id="calcCard" style="margin-top:1.6rem;">
+    <div class="prac-cat-badge">🧮 أداة عملية</div>
+    <div class="practice-q">آلة حاسبة علمية تفاعلية</div>
+    <p style="color:var(--muted);font-size:.8rem;margin:.3rem 0 .8rem;">حاسبة علمية حقيقية تعمل داخل الموقع مباشرة — كل زر منها مفعّل فعلياً (جمع، طرح، ضرب، قسمة، جذر، أسّ، لوغاريتم، دوال مثلثية، مضروب...)، تصلح لحل أي تمرين إكسل يحتاج تحقق سريع من نتيجة رقمية.</p>
+
+    <div class="sci-calc">
+      <div class="sci-screen">
+        <div class="sci-mode-row">
+          <span id="sciModeLabel">DEG</span>
+          <span id="sciExprPreview"></span>
+        </div>
+        <div class="sci-display" id="sciDisplay">0</div>
+      </div>
+      <div class="sci-grid">
+        <button class="sk sk-fn" onclick="sciToggle2nd()" id="sci2ndBtn">2nd</button>
+        <button class="sk sk-fn" onclick="sciToggleMode()" id="sciModeBtn">rad</button>
+        <button class="sk sk-fn" onclick="sciTrig('sin')">sin</button>
+        <button class="sk sk-fn" onclick="sciTrig('cos')">cos</button>
+        <button class="sk sk-fn" onclick="sciTrig('tan')">tan</button>
+
+        <button class="sk sk-fn" onclick="sciAppend('^')">x^y</button>
+        <button class="sk sk-fn" onclick="sciAppend('log(')">lg</button>
+        <button class="sk sk-fn" onclick="sciAppend('ln(')">ln</button>
+        <button class="sk sk-fn" onclick="sciAppend('(')">(</button>
+        <button class="sk sk-fn" onclick="sciAppend(')')">)</button>
+
+        <button class="sk sk-fn" onclick="sciAppend('sqrt(')">√x</button>
+        <button class="sk sk-op sk-orange" onclick="sciClearAll()">AC</button>
+        <button class="sk sk-op sk-orange" onclick="sciBackspace()">⌫</button>
+        <button class="sk sk-op sk-orange" onclick="sciPercent()">%</button>
+        <button class="sk sk-op sk-orange" onclick="sciAppend('/')">÷</button>
+
+        <button class="sk sk-fn" onclick="sciFactorial()">x!</button>
+        <button class="sk sk-num" onclick="sciAppend('7')">7</button>
+        <button class="sk sk-num" onclick="sciAppend('8')">8</button>
+        <button class="sk sk-num" onclick="sciAppend('9')">9</button>
+        <button class="sk sk-op sk-orange" onclick="sciAppend('*')">×</button>
+
+        <button class="sk sk-fn" onclick="sciReciprocal()">1/x</button>
+        <button class="sk sk-num" onclick="sciAppend('4')">4</button>
+        <button class="sk sk-num" onclick="sciAppend('5')">5</button>
+        <button class="sk sk-num" onclick="sciAppend('6')">6</button>
+        <button class="sk sk-op sk-orange" onclick="sciAppend('-')">−</button>
+
+        <button class="sk sk-fn" onclick="sciAppend('pi')">π</button>
+        <button class="sk sk-num" onclick="sciAppend('1')">1</button>
+        <button class="sk sk-num" onclick="sciAppend('2')">2</button>
+        <button class="sk sk-num" onclick="sciAppend('3')">3</button>
+        <button class="sk sk-op sk-orange" onclick="sciAppend('+')">+</button>
+
+        <button class="sk sk-fn" onclick="sciAppend('e')">e</button>
+        <button class="sk sk-num" onclick="sciAppend('0')">0</button>
+        <button class="sk sk-num" onclick="sciAppend('.')">.</button>
+        <button class="sk sk-op sk-orange" onclick="sciNegate()">±</button>
+        <button class="sk sk-eq" onclick="sciEquals()">=</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- end sec-prac -->
+
+<!-- ══════════════ FUNCTIONS SECTION ══════════════ -->
+<div class="sec" id="sec-fn">
+
+
+<div class="fn-layout">
+<div class="fn-main">
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <span class="search-icon">🔍</span>
+  <input class="search-input" id="srch" placeholder="ابحث عن دالة... مثال: VLOOKUP أو SUM أو بحث" autocomplete="off" oninput="doSearch(this.value)" onfocus="doSearch(this.value)" onblur="setTimeout(()=>document.getElementById('sr').classList.remove('open'),200)">
+  <div class="search-results" id="sr"></div>
+</div>
+
+<!-- DETAIL PANEL -->
+<div class="detail-panel" id="dp">
+  <div class="dp-head">
+    <div id="dp-badges"></div>
+    <div style="flex:1"><div id="dp-title" style="font-size:1rem;font-weight:700;margin-bottom:3px"></div><div id="dp-subtitle" style="font-size:.76rem;color:var(--muted)"></div></div>
+    <button class="dp-close" onclick="closeDP()">✕ إغلاق</button>
+  </div>
+  <div id="dp-content"></div>
+</div>
+
+<!-- CATS -->
+<div class="cats" id="cats">
+  <span class="cat active" onclick="filterCat('all',this)">الكل</span>
+  <span class="cat" onclick="filterCat('math',this)">📐 رياضية</span>
+  <span class="cat" onclick="filterCat('logic',this)">🔀 منطقية</span>
+  <span class="cat" onclick="filterCat('lookup',this)">🔍 بحث</span>
+  <span class="cat" onclick="filterCat('text',this)">📝 نصوص</span>
+  <span class="cat" onclick="filterCat('date',this)">📅 تواريخ</span>
+  <span class="cat" onclick="filterCat('cond',this)">📈 شرطية</span>
+  <span class="cat" onclick="filterCat('dyn',this)">✨ حديثة</span>
+  <span class="cat" onclick="filterCat('stats',this)">📉 إحصاء</span>
+  <span class="cat" onclick="filterCat('round',this)">🔢 تقريب</span>
+  <span class="cat" onclick="filterCat('extract',this)">🗂️ استخراج</span>
+  <span class="cat" onclick="filterCat('choice',this)">🎯 اختيار</span>
+  <span class="cat" onclick="filterCat('check',this)">✅ تحقق</span>
+  <span class="cat" onclick="filterCat('error',this)">⚠️ أخطاء</span>
+  <span class="cat" onclick="filterCat('finance',this)">💰 مالية</span>
+</div>
+
+<!-- QUICK NAV DROPDOWN by category -->
+<div class="quick-nav" id="qnav" style="display:none">
+  <button class="qn-btn" onclick="toggleQN()">
+    <span id="qn-label">📋 اختر دالة من القائمة</span>
+    <span>▼</span>
+  </button>
+  <div class="qn-list" id="qnList"></div>
+</div>
+
+<!-- EXCEL TASKBAR RIBBON -->
+<div style="margin-bottom:1.5rem;">
+  <div style="font-size:.8rem;color:var(--muted);margin-bottom:.5rem;font-weight:600;">📌 شريط مهام Excel — دليل سريع للمحلل:</div>
+  <div class="xl-taskbar">
+    <div class="xl-taskbar-dot red"></div>
+    <div class="xl-taskbar-dot yellow"></div>
+    <div class="xl-taskbar-dot green"></div>
+    <span class="xl-title">Microsoft Excel — أكاديمية عصام.xlsx</span>
+  </div>
+  <div class="xl-ribbon">
+    <div class="xl-ribbon-tabs">
+      <div class="xl-ribbon-tab active" onclick="switchRibbon('home',this)">الصفحة الرئيسية</div>
+      <div class="xl-ribbon-tab" onclick="switchRibbon('insert',this)">إدراج</div>
+      <div class="xl-ribbon-tab" onclick="switchRibbon('formulas',this)">الصيغ</div>
+      <div class="xl-ribbon-tab" onclick="switchRibbon('data',this)">البيانات</div>
+      <div class="xl-ribbon-tab" onclick="switchRibbon('view',this)">عرض</div>
+    </div>
+  </div>
+  <div class="xl-ribbon-body" id="ribbonBody">
+    <div class="xl-btn-group"><div class="icon">📋</div><div class="lbl">لصق</div></div>
+    <div class="xl-btn-group"><div class="icon">✂️</div><div class="lbl">قص</div></div>
+    <div class="xl-btn-group"><div class="icon">📑</div><div class="lbl">نسخ</div></div>
+    <div class="xl-btn-group"><div class="icon"><b>B</b></div><div class="lbl">عريض</div></div>
+    <div class="xl-btn-group"><div class="icon"><i>I</i></div><div class="lbl">مائل</div></div>
+    <div class="xl-btn-group" title="لون الخلفية"><div class="icon">🎨</div><div class="lbl">تظليل</div></div>
+    <div class="xl-btn-group" title="توسيط"><div class="icon">≡</div><div class="lbl">محاذاة</div></div>
+    <div class="xl-btn-group" title="تنسيق أرقام"><div class="icon">💲</div><div class="lbl">عملة</div></div>
+    <div class="xl-btn-group" title="جمع تلقائي Alt+="><div class="icon">Σ</div><div class="lbl">جمع تلقائي</div></div>
+    <div class="xl-btn-group" title="فرز وتصفية"><div class="icon">↕️</div><div class="lbl">فرز</div></div>
+    <div class="xl-btn-group" title="بحث"><div class="icon">🔍</div><div class="lbl">بحث</div></div>
+    <div class="xl-btn-group" title="تنسيق شرطي"><div class="icon">🌈</div><div class="lbl">شرطي</div></div>
+  </div>
+  <div style="font-size:.72rem;color:var(--muted);padding:.4rem .6rem;background:var(--card2);border:1px solid var(--bdr);border-top:none;border-radius:0 0 8px 8px;" id="ribbonHint">💡 انقر على تبويب مختلف لرؤية أدوات Excel الاحترافية لكل قسم</div>
+</div>
+
+<!-- FUNCTIONS GRID -->
+<div class="fn-grid" id="fnGrid">
+
+<!-- SUM -->
+<div class="fc" id="fc-SUM" data-cat="math" data-name="SUM جمع">
+<div class="fc-head"><span class="badge g">SUM</span><div class="fc-title"><h3>جمع الأرقام والنطاقات</h3><p>📐 الأساس في كل تحليل مالي</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال SUM — مبيعات الموظفين</span></div>
+  <div class="xl-ribbon"><div class="xl-ribbon-tabs"><div class="xl-ribbon-tab active">الصفحة الرئيسية</div><div class="xl-ribbon-tab">الصيغ</div></div></div>
+  <div class="xl-formula-bar"><span class="cell-ref">B6</span><span class="fx">fx</span><span class="formula-txt">=SUM(B2:B5)</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div><div class="xl-col-h">C</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">الموظف</div><div class="xl-cell hdr">المبيعات</div><div class="xl-cell hdr">الملاحظات</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">أحمد الشمري</div><div class="xl-cell number">5,000</div><div class="xl-cell">مبيعات الشمال</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">سارة العتيبي</div><div class="xl-cell number">7,500</div><div class="xl-cell">مبيعات الجنوب</div></div>
+    <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell">محمد القحطاني</div><div class="xl-cell number">4,200</div><div class="xl-cell">مبيعات الشرق</div></div>
+    <div class="xl-row"><div class="xl-row-num">5</div><div class="xl-cell">نورة الدوسري</div><div class="xl-cell number">8,900</div><div class="xl-cell">مبيعات الغرب</div></div>
+    <div class="xl-row"><div class="xl-row-num">6</div><div class="xl-cell hdr">الإجمالي</div><div class="xl-cell result selected">25,600</div><div class="xl-cell formula">=SUM(B2:B5)</div></div>
+  </div>
+  <div class="xl-tabs-row"><div class="xl-sheet-tab active">مبيعات</div><div class="xl-sheet-tab">ملخص</div></div>
+  <div class="syntax"><span class="kw">=SUM(</span><span class="param">B2:B5</span><span class="kw">)</span> → <span class="num">25,600</span><br><span class="kw">=SUM(</span><span class="str">A1:A5</span>, <span class="str">C1:C5</span><span class="kw">)</span> <span class="cmt">// نطاقات متعددة</span><br><span class="kw">=SUM(</span><span class="num">100</span>, <span class="str">A1</span>, <span class="str">B1:B5</span><span class="kw">)</span> <span class="cmt">// أرقام + خلايا</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: =SUM(A1:A3) إذا A1=10، A2=""، A3=20 ما النتيجة؟ <span>▼ أظهر الحل</span></button>
+  <div class="sol-body"><strong style="color:var(--acc)">الإجابة: 30</strong> — SUM تتجاهل النصوص والخلايا الفارغة وتجمع الأرقام فقط.</div>
+  <div class="tip"><strong>💡 اختصار:</strong> اضغط <code>Alt + =</code> لإدراج SUM تلقائياً أسفل أي عمود.</div>
+</div></div>
+
+<!-- AVERAGE -->
+<div class="fc" id="fc-AVERAGE" data-cat="math" data-name="AVERAGE متوسط">
+<div class="fc-head"><span class="badge g">AVERAGE</span><div class="fc-title"><h3>المتوسط الحسابي</h3><p>📐 يجمع ويقسم على العدد</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال AVERAGE — درجات الطلاب</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">B6</span><span class="fx">fx</span><span class="formula-txt">=AVERAGE(B2:B5)</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div><div class="xl-col-h">C</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">الطالب</div><div class="xl-cell hdr">الدرجة</div><div class="xl-cell hdr">التقدير</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">علي محمد</div><div class="xl-cell number">85</div><div class="xl-cell">جيد جداً</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">ريم سعد</div><div class="xl-cell number">92</div><div class="xl-cell">ممتاز</div></div>
+    <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell">خالد عمر</div><div class="xl-cell number">78</div><div class="xl-cell">جيد</div></div>
+    <div class="xl-row"><div class="xl-row-num">5</div><div class="xl-cell">فاطمة أحمد</div><div class="xl-cell number">96</div><div class="xl-cell">ممتاز</div></div>
+    <div class="xl-row"><div class="xl-row-num">6</div><div class="xl-cell hdr">المتوسط</div><div class="xl-cell result selected">87.75</div><div class="xl-cell formula">=AVERAGE(B2:B5)</div></div>
+  </div>
+  <div class="xl-tabs-row"><div class="xl-sheet-tab active">الدرجات</div><div class="xl-sheet-tab">الإحصاء</div></div>
+  <div class="syntax"><span class="kw">=AVERAGE(</span><span class="str">B2:B5</span><span class="kw">)</span> → <span class="num">87.75</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: =AVERAGE(10,,20) ما النتيجة؟ <span>▼ أظهر الحل</span></button>
+  <div class="sol-body"><strong style="color:var(--acc)">الإجابة: 15</strong> — تتجاهل الفارغة فتحسب (10+20)÷2=15</div>
+  <div class="tip"><strong>💡 الفرق:</strong> الخلية الفارغة لا تُحتسب، لكن الخلية التي تحوي 0 تُحتسب.</div>
+</div></div>
+
+<!-- MAX / MIN -->
+<div class="fc" id="fc-MAXMIN" data-cat="math" data-name="MAX MIN LARGE SMALL اكبر قيمه اصغر قيمه">
+<div class="fc-head"><span class="badge g">MAX / MIN</span><div class="fc-title"><h3>أعلى وأقل قيمة</h3><p>📐 MAX / MIN / LARGE / SMALL</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال MAX وMIN — مبيعات المنتجات</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">B7</span><span class="fx">fx</span><span class="formula-txt">=MAX(B2:B6)</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">المنتج</div><div class="xl-cell hdr">المبيعات</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">قلم</div><div class="xl-cell number">120</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">كراسة</div><div class="xl-cell number">80</div></div>
+    <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell">حقيبة</div><div class="xl-cell number">200</div></div>
+    <div class="xl-row"><div class="xl-row-num">5</div><div class="xl-cell">طابعة</div><div class="xl-cell number">150</div></div>
+    <div class="xl-row"><div class="xl-row-num">6</div><div class="xl-cell">شاشة</div><div class="xl-cell number">300</div></div>
+    <div class="xl-row"><div class="xl-row-num">7</div><div class="xl-cell hdr">الأعلى</div><div class="xl-cell result selected">300</div></div>
+  </div>
+  <table class="prac-data-table" style="margin-top:.8rem;">
+    <thead><tr><th>الدالة</th><th>الوصف</th><th>مثال</th><th>النتيجة</th></tr></thead>
+    <tbody>
+      <tr><td><code>MAX</code></td><td>أعلى قيمة في النطاق</td><td>=MAX(B2:B6)</td><td>300</td></tr>
+      <tr><td><code>MIN</code></td><td>أقل قيمة في النطاق</td><td>=MIN(B2:B6)</td><td>80</td></tr>
+      <tr><td><code>LARGE</code></td><td>الترتيب رقم (ن) من الأكبر</td><td>=LARGE(B2:B6,2)</td><td>200</td></tr>
+      <tr><td><code>SMALL</code></td><td>الترتيب رقم (ن) من الأصغر</td><td>=SMALL(B2:B6,2)</td><td>120</td></tr>
+    </tbody>
+  </table>
+  <div class="syntax"><span class="kw">=MAX(</span><span class="param">B2:B6</span><span class="kw">)</span> → <span class="num">300</span> <span class="cmt">// أعلى قيمة مبيعات (شاشة)</span><br><span class="kw">=MIN(</span><span class="param">B2:B6</span><span class="kw">)</span> → <span class="num">80</span> <span class="cmt">// أقل قيمة مبيعات (كراسة)</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: كيف تجد ثاني أعلى قيمة بدون ترتيب الجدول يدوياً؟ <span>▼ أظهر الحل</span></button>
+  <div class="sol-body"><strong style="color:var(--acc)">الإجابة:</strong> استخدم <code>=LARGE(B2:B6,2)</code> — الرقم 2 يعني "الترتيب الثاني من الأعلى"، فتحصل مباشرة على 200 (حقيبة) بدون فرز الجدول يدوياً.</div>
+  <div class="tip"><strong>💡 جرّبها فوراً:</strong> افتح <a href="#" onclick="openMaxMinModal();return false;" style="color:var(--acc);text-decoration:underline;">حاسبة الأعلى والأقل التفاعلية</a> واكتب أي قائمة أرقام لترى MAX وMIN وLARGE وSMALL معاً لحظياً.</div>
+</div></div>
+
+<!-- COUNT FAMILY -->
+<div class="fc" id="fc-COUNT" data-cat="math" data-name="COUNT COUNTA COUNTBLANK عدّ">
+<div class="fc-head"><span class="badge g">COUNT</span><div class="fc-title"><h3>دوال العدّ</h3><p>📐 COUNT / COUNTA / COUNTBLANK</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال COUNT — كشف حضور الموظفين</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">B7</span><span class="fx">fx</span><span class="formula-txt">=COUNT(B2:B6)</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">الموظف</div><div class="xl-cell hdr">ساعات العمل</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">أحمد</div><div class="xl-cell number">8</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">هند</div><div class="xl-cell"></div></div>
+    <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell">خالد</div><div class="xl-cell number">7</div></div>
+    <div class="xl-row"><div class="xl-row-num">5</div><div class="xl-cell">ليلى</div><div class="xl-cell">إجازة</div></div>
+    <div class="xl-row"><div class="xl-row-num">6</div><div class="xl-cell">فهد</div><div class="xl-cell number">9</div></div>
+    <div class="xl-row"><div class="xl-row-num">7</div><div class="xl-cell hdr">الناتج</div><div class="xl-cell result selected">3</div></div>
+  </div>
+  <table class="prac-data-table" style="margin-top:.8rem;">
+    <thead><tr><th>الدالة</th><th>تعدّ ماذا؟</th><th>مثال</th><th>النتيجة</th></tr></thead>
+    <tbody>
+      <tr><td><code>COUNT</code></td><td>الخلايا الرقمية فقط</td><td>=COUNT(B2:B6)</td><td>3</td></tr>
+      <tr><td><code>COUNTA</code></td><td>كل خلية غير فارغة (رقم أو نص)</td><td>=COUNTA(B2:B6)</td><td>4</td></tr>
+      <tr><td><code>COUNTBLANK</code></td><td>الخلايا الفارغة فقط</td><td>=COUNTBLANK(B2:B6)</td><td>1</td></tr>
+    </tbody>
+  </table>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: لماذا =COUNT(B2:B6) لا يساوي 5 رغم وجود 5 صفوف بيانات؟ <span>▼ أظهر الحل</span></button>
+  <div class="sol-body"><strong style="color:var(--acc)">الإجابة:</strong> لأن COUNT تتجاهل كل ما ليس رقماً — فالخلية الفارغة (هند) والخلية النصية ("إجازة" لليلى) لا تُحتسبان، فيبقى فقط 3 قيم رقمية (8، 7، 9). لو أردت عدّ كل الخلايا المكتوبة (أرقاماً أو نصوصاً) لاستخدمت COUNTA بدلاً منها.</div>
+  <div class="tip"><strong>💡 جرّبها فوراً:</strong> افتح <a href="#" onclick="openCountModal();return false;" style="color:var(--acc);text-decoration:underline;">حاسبة العدّ التفاعلية</a> واكتب أي قائمة قيم لترى نتائج COUNT وCOUNTA وCOUNTBLANK معاً لحظياً.</div>
+</div></div>
+
+<!-- IF -->
+<div class="fc" id="fc-IF" data-cat="logic" data-name="IF شرط">
+<div class="fc-head"><span class="badge o">IF</span><div class="fc-title"><h3>الشرط المنطقي الأساسي</h3><p>🔀 ينفّذ أحد أمرين بناءً على شرط</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال IF — تقييم الأداء</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">C2</span><span class="fx">fx</span><span class="formula-txt">=IF(B2>=7000,"ممتاز ✅","يحتاج تحسين ❌")</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div><div class="xl-col-h">C</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">الموظف</div><div class="xl-cell hdr">المبيعات</div><div class="xl-cell hdr">التقييم</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">أحمد</div><div class="xl-cell number">8,500</div><div class="xl-cell result selected">ممتاز ✅</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">ليلى</div><div class="xl-cell number">4,200</div><div class="xl-cell" style="color:#E85D75">يحتاج تحسين ❌</div></div>
+    <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell">سارة</div><div class="xl-cell number">9,100</div><div class="xl-cell result">ممتاز ✅</div></div>
+  </div>
+  <div class="xl-tabs-row"><div class="xl-sheet-tab active">الأداء</div></div>
+  <div class="syntax"><span class="kw">=IF(</span><span class="str">B2</span>&gt;=<span class="num">7000</span>, <span class="str">"ممتاز ✅"</span>, <span class="str">"يحتاج تحسين ❌"</span><span class="kw">)</span><br><span class="cmt">// IF متداخل</span><br><span class="kw">=IF(</span><span class="str">B2</span>&gt;=<span class="num">90</span>,<span class="str">"A"</span>,<span class="kw">IF(</span><span class="str">B2</span>&gt;=<span class="num">80</span>,<span class="str">"B"</span>,<span class="str">"C"</span><span class="kw">))</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: اكتب IF يُعطي 10% مكافأة إذا المبيعات > 10000 وإلا 5% <span>▼ أظهر الحل</span></button>
+  <div class="sol-body"><code style="color:var(--acc2)">=IF(B2>10000, B2*10%, B2*5%)</code></div>
+  <div class="tip"><strong>💡 نصيحة:</strong> عند أكثر من 3 شروط استخدم IFS بدلاً من IF متداخل.</div>
+</div></div>
+
+<!-- XLOOKUP -->
+<div class="fc" id="fc-XLOOKUP" data-cat="lookup" data-name="XLOOKUP بحث حديث">
+<div class="fc-head"><span class="badge b">XLOOKUP</span><div class="fc-title"><h3>البحث الذكي الحديث</h3><p>🔍 أقوى دالة بحث في Excel 365</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال XLOOKUP — بيانات الموظفين</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">F2</span><span class="fx">fx</span><span class="formula-txt">=XLOOKUP(E2,A2:A5,C2:C5,"غير موجود")</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div><div class="xl-col-h">C</div><div class="xl-col-h">D</div><div class="xl-col-h">E</div><div class="xl-col-h">F</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">الكود</div><div class="xl-cell hdr">الاسم</div><div class="xl-cell hdr">الراتب</div><div class="xl-cell hdr"></div><div class="xl-cell hdr">البحث عن</div><div class="xl-cell hdr">النتيجة</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">E001</div><div class="xl-cell">أحمد</div><div class="xl-cell number">8,500</div><div class="xl-cell"></div><div class="xl-cell selected">E002</div><div class="xl-cell result">12,000</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">E002</div><div class="xl-cell">سارة</div><div class="xl-cell number">12,000</div><div class="xl-cell"></div><div class="xl-cell"></div><div class="xl-cell formula">=XLOOKUP(E2,A2:A5,C2:C5)</div></div>
+    <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell">E003</div><div class="xl-cell">محمد</div><div class="xl-cell number">9,200</div><div class="xl-cell"></div></div>
+  </div>
+  <div class="xl-tabs-row"><div class="xl-sheet-tab active">الموظفون</div><div class="xl-sheet-tab">البحث</div></div>
+  <div class="syntax"><span class="kw">=XLOOKUP(</span><span class="str">E2</span>, <span class="str">A2:A5</span>, <span class="str">C2:C5</span>, <span class="str">"غير موجود"</span><span class="kw">)</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: كيف تبحث عن آخر ظهور للقيمة بـ XLOOKUP؟ <span>▼ أظهر الحل</span></button>
+  <div class="sol-body"><code style="color:var(--acc2)">=XLOOKUP("أحمد",A:A,B:B,"لا يوجد",0,-1)</code><br>المعامل -1 يبحث من الأسفل لأعلى.</div>
+  <div class="tip"><strong>💡 ميزة حصرية:</strong> يُرجع أعمدة متعددة دفعة واحدة: <code>=XLOOKUP(E2,A:A,B:D)</code></div>
+</div></div>
+
+<!-- VLOOKUP -->
+<div class="fc" id="fc-VLOOKUP" data-cat="lookup" data-name="VLOOKUP بحث رأسي">
+<div class="fc-head"><span class="badge b">VLOOKUP</span><div class="fc-title"><h3>البحث الرأسي الكلاسيكي</h3><p>🔍 الأكثر استخداماً في الشركات</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال VLOOKUP — قائمة المنتجات</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">E2</span><span class="fx">fx</span><span class="formula-txt">=VLOOKUP(D2,A2:C4,3,0)</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div><div class="xl-col-h">C</div><div class="xl-col-h">D</div><div class="xl-col-h">E</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">الكود</div><div class="xl-cell hdr">المنتج</div><div class="xl-cell hdr">السعر</div><div class="xl-cell hdr">ابحث عن</div><div class="xl-cell hdr">السعر</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">P001</div><div class="xl-cell">لابتوب</div><div class="xl-cell number">4,500</div><div class="xl-cell selected">P002</div><div class="xl-cell result">850</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">P002</div><div class="xl-cell">طابعة</div><div class="xl-cell number">850</div><div class="xl-cell"></div><div class="xl-cell formula">=VLOOKUP(D2,A2:C4,3,0)</div></div>
+    <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell">P003</div><div class="xl-cell">شاشة</div><div class="xl-cell number">1,200</div></div>
+  </div>
+  <div class="xl-tabs-row"><div class="xl-sheet-tab active">المنتجات</div></div>
+  <div class="syntax"><span class="kw">=VLOOKUP(</span><span class="str">D2</span>, <span class="str">A2:C4</span>, <span class="num">3</span>, <span class="num">0</span><span class="kw">)</span><br><span class="cmt">// 0 = مطابقة تامة — استخدمها دائماً</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: لماذا تُعيد VLOOKUP خطأ #N/A أحياناً؟ <span>▼ أظهر الحل</span></button>
+  <div class="sol-body">لأن القيمة غير موجودة، أو لأن عمود البحث ليس الأول في الجدول، أو لوجود مسافات زائدة. استخدم TRIM أو IFERROR للحماية.</div>
+  <div class="warn"><strong>⚠️ قيد:</strong> VLOOKUP يبحث من اليسار لليمين فقط. استخدم XLOOKUP للبحث في أي اتجاه.</div>
+</div></div>
+
+<!-- SUMIF -->
+<div class="fc" id="fc-SUMIF" data-cat="cond" data-name="SUMIF جمع بشرط">
+<div class="fc-head"><span class="badge o">SUMIF</span><span class="badge o" style="margin-right:5px">SUMIFS</span><div class="fc-title"><h3>الجمع بالشروط</h3><p>📈 تجميع البيانات بناءً على معايير</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال SUMIF — مبيعات حسب القسم</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">E2</span><span class="fx">fx</span><span class="formula-txt">=SUMIF(A2:A6,"مبيعات",C2:C6)</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div><div class="xl-col-h">C</div><div class="xl-col-h">D</div><div class="xl-col-h">E</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">القسم</div><div class="xl-cell hdr">المنطقة</div><div class="xl-cell hdr">المبيعات</div><div class="xl-cell hdr">القسم</div><div class="xl-cell hdr">الإجمالي</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">مبيعات</div><div class="xl-cell">الشمال</div><div class="xl-cell number">9,000</div><div class="xl-cell">مبيعات</div><div class="xl-cell result selected">24,700</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">IT</div><div class="xl-cell">الجنوب</div><div class="xl-cell number">6,500</div><div class="xl-cell">IT</div><div class="xl-cell result">6,500</div></div>
+    <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell">مبيعات</div><div class="xl-cell">الشرق</div><div class="xl-cell number">7,200</div></div>
+    <div class="xl-row"><div class="xl-row-num">5</div><div class="xl-cell">مبيعات</div><div class="xl-cell">الغرب</div><div class="xl-cell number">8,500</div></div>
+  </div>
+  <div class="xl-tabs-row"><div class="xl-sheet-tab active">المبيعات</div></div>
+  <div class="syntax"><span class="kw">=SUMIF(</span><span class="str">A2:A6</span>, <span class="str">"مبيعات"</span>, <span class="str">C2:C6</span><span class="kw">)</span> → <span class="num">24,700</span><br><span class="kw">=SUMIFS(</span><span class="str">C:C</span>, <span class="str">A:A</span>,<span class="str">"مبيعات"</span>, <span class="str">B:B</span>,<span class="str">"الشمال"</span><span class="kw">)</span> → <span class="num">9,000</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: مجموع مبيعات > 8000 في قسم "مبيعات" <span>▼ أظهر الحل</span></button>
+  <div class="sol-body"><code style="color:var(--acc2)">=SUMIFS(C:C, A:A, "مبيعات", C:C, ">8000")</code></div>
+</div></div>
+
+<!-- INDEX MATCH -->
+<div class="fc" id="fc-INDEX" data-cat="lookup" data-name="INDEX MATCH بحث مرن">
+<div class="fc-head"><span class="badge b">INDEX</span><span class="badge v" style="margin-right:5px">MATCH</span><div class="fc-title"><h3>البحث المرن الاحترافي</h3><p>🔍 أقوى ثنائي للبحث في كل الاتجاهات</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال INDEX+MATCH — جدول المبيعات الشهرية</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">F2</span><span class="fx">fx</span><span class="formula-txt">=INDEX(B2:D4,MATCH(E2,A2:A4,0),MATCH(F1,B1:D1,0))</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div><div class="xl-col-h">C</div><div class="xl-col-h">D</div><div class="xl-col-h">E</div><div class="xl-col-h">F</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">المنتج</div><div class="xl-cell hdr">يناير</div><div class="xl-cell hdr">فبراير</div><div class="xl-cell hdr">مارس</div><div class="xl-cell hdr">المنتج</div><div class="xl-cell hdr">فبراير</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">قهوة</div><div class="xl-cell number">12,000</div><div class="xl-cell number">14,000</div><div class="xl-cell number">11,500</div><div class="xl-cell selected">شاي</div><div class="xl-cell result">9,200</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">شاي</div><div class="xl-cell number">8,500</div><div class="xl-cell selected number">9,200</div><div class="xl-cell number">10,100</div></div>
+    <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell">عصير</div><div class="xl-cell number">6,700</div><div class="xl-cell number">7,300</div><div class="xl-cell number">8,900</div></div>
+  </div>
+  <div class="syntax"><span class="kw">=INDEX(</span><span class="str">B2:D4</span>, <span class="kw">MATCH(</span><span class="str">E2</span>,<span class="str">A2:A4</span>,<span class="num">0</span><span class="kw">)</span>, <span class="kw">MATCH(</span><span class="str">F1</span>,<span class="str">B1:D1</span>,<span class="num">0</span><span class="kw">))</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: ما نتيجة =MATCH("شاي", A2:A4, 0)؟ <span>▼ أظهر الحل</span></button>
+  <div class="sol-body"><strong style="color:var(--acc)">الإجابة: 2</strong> — شاي في الموضع الثاني داخل النطاق A2:A4</div>
+</div></div>
+
+<!-- FILTER SORT UNIQUE -->
+<div class="fc" id="fc-FILTER" data-cat="dyn" data-name="FILTER SORT UNIQUE حديثة ديناميكية">
+<div class="fc-head"><span class="badge v">FILTER</span><span class="badge v" style="margin-right:4px">SORT</span><span class="badge v" style="margin-right:4px">UNIQUE</span><div class="fc-title"><h3>الدوال الديناميكية — Excel 365</h3><p>✨ مصفوفات تتحدث تلقائياً</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال FILTER — تصفية المبيعات العالية</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">E2</span><span class="fx">fx</span><span class="formula-txt">=FILTER(A2:C6,C2:C6>7000,"لا يوجد")</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div><div class="xl-col-h">C</div><div class="xl-col-h">D</div><div class="xl-col-h">E-G (النتيجة)</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">الاسم</div><div class="xl-cell hdr">القسم</div><div class="xl-cell hdr">المبيعات</div><div class="xl-cell hdr"></div><div class="xl-cell hdr">المبيعات > 7000</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">أحمد</div><div class="xl-cell">مبيعات</div><div class="xl-cell number">9,000</div><div class="xl-cell"></div><div class="xl-cell result">أحمد | مبيعات | 9,000</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">سارة</div><div class="xl-cell">IT</div><div class="xl-cell number">4,500</div><div class="xl-cell"></div><div class="xl-cell result">سارة | IT | 8,500 ✓</div></div>
+    <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell">سارة</div><div class="xl-cell">IT</div><div class="xl-cell number">8,500</div></div>
+  </div>
+  <div class="syntax"><span class="kw">=FILTER(</span><span class="str">A2:C6</span>, <span class="str">C2:C6</span>&gt;<span class="num">7000</span>, <span class="str">"لا يوجد"</span><span class="kw">)</span><br><span class="kw">=SORT(</span><span class="str">A2:C10</span>, <span class="num">3</span>, <span class="num">-1</span><span class="kw">)</span> <span class="cmt">// ترتيب تنازلي بالعمود 3</span><br><span class="kw">=UNIQUE(</span><span class="str">A2:A100</span><span class="kw">)</span> <span class="cmt">// قائمة بلا تكرار</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: دمج FILTER + SORT لعرض المبيعات > 5000 مرتبة تنازلياً <span>▼ أظهر الحل</span></button>
+  <div class="sol-body"><code style="color:var(--acc2)">=SORT(FILTER(A2:C100,C2:C100>5000),3,-1)</code></div>
+  <div class="info"><strong>📝 ملاحظة:</strong> تتوفر فقط في Excel 365 و Excel 2021.</div>
+</div></div>
+
+<!-- IFERROR -->
+<div class="fc" id="fc-IFERROR" data-cat="error" data-name="IFERROR IFNA معالجة أخطاء">
+<div class="fc-head"><span class="badge r">IFERROR</span><span class="badge p" style="margin-right:4px">IFNA</span><div class="fc-title"><h3>معالجة الأخطاء باحترافية</h3><p>⚠️ إخفاء الأخطاء وعرض رسالة مفيدة</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال IFERROR — حماية VLOOKUP</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">C2</span><span class="fx">fx</span><span class="formula-txt">=IFERROR(VLOOKUP(B2,A:C,3,0),"غير موجود 🔍")</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div><div class="xl-col-h">C</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">الكود</div><div class="xl-cell hdr">البحث</div><div class="xl-cell hdr">النتيجة</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">P001</div><div class="xl-cell">P002</div><div class="xl-cell result">850</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">P002</div><div class="xl-cell">P999</div><div class="xl-cell" style="color:var(--acc3)">غير موجود 🔍</div></div>
+    <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell" style="color:var(--acc3)">#N/A</div><div class="xl-cell">(بدون حماية)</div><div class="xl-cell" style="color:var(--acc3)">#N/A</div></div>
+  </div>
+  <div class="syntax"><span class="kw">=IFERROR(</span><span class="str">VLOOKUP(B2,A:C,3,0)</span>, <span class="str">"غير موجود 🔍"</span><span class="kw">)</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: ما الفرق بين IFERROR و IFNA؟ <span>▼ أظهر الحل</span></button>
+  <div class="sol-body">IFERROR: يعالج أي خطأ. IFNA: يعالج #N/A فقط — أفضل مع VLOOKUP لأنه لا يخفي أخطاء برمجية مهمة.</div>
+</div></div>
+
+<!-- COUNTIF -->
+<div class="fc" id="fc-COUNTIF" data-cat="cond" data-name="COUNTIF COUNTIFS عدّ بشرط">
+<div class="fc-head"><span class="badge g">COUNTIF</span><span class="badge g" style="margin-right:4px">COUNTIFS</span><div class="fc-title"><h3>العدّ بالشروط</h3><p>📈 احصاء السجلات بناءً على معايير</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال COUNTIF — تحليل الأداء</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">E2</span><span class="fx">fx</span><span class="formula-txt">=COUNTIF(C2:C6,">7000")</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div><div class="xl-col-h">C</div><div class="xl-col-h">D</div><div class="xl-col-h">E</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">الاسم</div><div class="xl-cell hdr">القسم</div><div class="xl-cell hdr">المبيعات</div><div class="xl-cell hdr">المعيار</div><div class="xl-cell hdr">العدد</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">أحمد</div><div class="xl-cell">مبيعات</div><div class="xl-cell number">9,000</div><div class="xl-cell">> 7000</div><div class="xl-cell result selected">3</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">سارة</div><div class="xl-cell">IT</div><div class="xl-cell number">4,500</div><div class="xl-cell">مبيعات</div><div class="xl-cell result">2</div></div>
+    <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell">محمد</div><div class="xl-cell">مبيعات</div><div class="xl-cell number">8,200</div></div>
+    <div class="xl-row"><div class="xl-row-num">5</div><div class="xl-cell">نورة</div><div class="xl-cell">IT</div><div class="xl-cell number">3,800</div></div>
+    <div class="xl-row"><div class="xl-row-num">6</div><div class="xl-cell">خالد</div><div class="xl-cell">مبيعات</div><div class="xl-cell number">7,500</div></div>
+  </div>
+  <div class="syntax"><span class="kw">=COUNTIF(</span><span class="str">C2:C6</span>, <span class="str">">7000"</span><span class="kw">)</span> → <span class="num">3</span><br><span class="kw">=COUNTIFS(</span><span class="str">B:B</span>,<span class="str">"مبيعات"</span>, <span class="str">C:C</span>,<span class="str">">7000"</span><span class="kw">)</span> → <span class="num">2</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: عدد موظفي IT بمبيعات أقل من 5000 <span>▼ أظهر الحل</span></button>
+  <div class="sol-body"><code style="color:var(--acc2)">=COUNTIFS(B:B,"IT",C:C,"&lt;5000")</code></div>
+</div></div>
+
+<!-- TEXT FUNCTIONS -->
+<div class="fc" id="fc-LEFT" data-cat="text" data-name="LEFT RIGHT MID LEN TRIM CONCAT TEXTJOIN نصوص">
+<div class="fc-head"><span class="badge t">LEFT</span><span class="badge t" style="margin-right:4px">RIGHT</span><span class="badge t" style="margin-right:4px">MID</span><span class="badge t" style="margin-right:4px">LEN</span><div class="fc-title"><h3>دوال النصوص الشاملة</h3><p>📝 تقطيع واستخراج ودمج النصوص</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال دوال النصوص — تحليل البيانات</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">B2</span><span class="fx">fx</span><span class="formula-txt">=LEFT(A2,2)</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div><div class="xl-col-h">C</div><div class="xl-col-h">D</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">النص الأصلي</div><div class="xl-cell hdr">LEFT(A,2)</div><div class="xl-cell hdr">MID(A,4,3)</div><div class="xl-cell hdr">RIGHT(A,4)</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">SA-001-2024</div><div class="xl-cell result selected">SA</div><div class="xl-cell result">001</div><div class="xl-cell result">2024</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">EMP-Ahmed-IT</div><div class="xl-cell result">EM</div><div class="xl-cell result">Ahm</div><div class="xl-cell result">d-IT</div></div>
+    <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell hdr">TRIM</div><div class="xl-cell" style="color:#888">"  أحمد  "</div><div class="xl-cell result">→ "أحمد"</div><div class="xl-cell formula">=TRIM(B4)</div></div>
+    <div class="xl-row"><div class="xl-row-num">5</div><div class="xl-cell hdr">CONCAT</div><div class="xl-cell">أحمد</div><div class="xl-cell">الشمري</div><div class="xl-cell result">أحمد الشمري</div></div>
+  </div>
+  <div class="syntax"><span class="kw">=LEFT(</span><span class="str">A2</span>, <span class="num">2</span><span class="kw">)</span> <span class="cmt">// أول حرفين</span><br><span class="kw">=MID(</span><span class="str">A2</span>, <span class="num">4</span>, <span class="num">3</span><span class="kw">)</span> <span class="cmt">// 3 أحرف من الموضع 4</span><br><span class="kw">=RIGHT(</span><span class="str">A2</span>, <span class="num">4</span><span class="kw">)</span> <span class="cmt">// آخر 4 أحرف</span><br><span class="kw">=TRIM(</span><span class="str">A2</span><span class="kw">)</span> <span class="cmt">// حذف المسافات الزائدة</span><br><span class="kw">=TEXTJOIN(</span><span class="str">", "</span>, <span class="kw">TRUE</span>, <span class="str">A2:A10</span><span class="kw">)</span> <span class="cmt">// دمج بفاصل</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: استخراج اسم المستخدم من "ahmed@company.com" <span>▼ أظهر الحل</span></button>
+  <div class="sol-body"><code style="color:var(--acc2)">=LEFT(A1, FIND("@",A1)-1)</code> → ahmed</div>
+</div></div>
+
+<!-- MEDIAN MODE STDEV -->
+<div class="fc" id="fc-MEDIAN" data-cat="stats" data-name="MEDIAN MODE STDEV VAR إحصاء توصيفي">
+<div class="fc-head"><span class="badge o">MEDIAN</span><span class="badge o" style="margin-right:4px">MODE</span><span class="badge o" style="margin-right:4px">STDEV</span><div class="fc-title"><h3>الإحصاء التوصيفي</h3><p>📉 تحليل التوزيع والتشتت</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال الإحصاء — تحليل رواتب القسم</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">B8</span><span class="fx">fx</span><span class="formula-txt">=MEDIAN(B2:B6)</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div><div class="xl-col-h">C</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">الموظف</div><div class="xl-cell hdr">الراتب</div><div class="xl-cell hdr">التحليل</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">أحمد</div><div class="xl-cell number">4,500</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">سارة</div><div class="xl-cell number">7,000</div></div>
+    <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell">محمد</div><div class="xl-cell number">7,000</div></div>
+    <div class="xl-row"><div class="xl-row-num">5</div><div class="xl-cell">نورة</div><div class="xl-cell number">8,000</div></div>
+    <div class="xl-row"><div class="xl-row-num">6</div><div class="xl-cell">المدير</div><div class="xl-cell number">35,000</div></div>
+    <div class="xl-row"><div class="xl-row-num">7</div><div class="xl-cell hdr">AVERAGE</div><div class="xl-cell" style="color:var(--acc3)">12,300</div><div class="xl-cell" style="color:var(--acc3)">مضلل!</div></div>
+    <div class="xl-row"><div class="xl-row-num">8</div><div class="xl-cell hdr">MEDIAN</div><div class="xl-cell result selected">7,000</div><div class="xl-cell" style="color:#98C379">الأصح ✅</div></div>
+    <div class="xl-row"><div class="xl-row-num">9</div><div class="xl-cell hdr">STDEV</div><div class="xl-cell result">12,280</div><div class="xl-cell">تشتت عالٍ</div></div>
+  </div>
+  <div class="syntax"><span class="kw">=MEDIAN(</span><span class="str">B2:B6</span><span class="kw">)</span> → <span class="num">7,000</span><br><span class="kw">=MODE(</span><span class="str">B2:B6</span><span class="kw">)</span> → <span class="num">7,000</span><br><span class="kw">=STDEV(</span><span class="str">B2:B6</span><span class="kw">)</span> → <span class="num">12,280</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 لماذا MEDIAN أفضل من AVERAGE مع قيم شاذة؟ <span>▼ أظهر الحل</span></button>
+  <div class="sol-body">AVERAGE يتأثر بالقيم الشاذة (35,000 يرفع المتوسط لـ 12,300 بينما معظم الرواتب 7,000). MEDIAN يُعطي القيمة الوسطى الحقيقية.</div>
+</div></div>
+
+<!-- TODAY NOW DATEDIF -->
+<div class="fc" id="fc-TODAY" data-cat="date" data-name="TODAY NOW YEAR MONTH DAY DATEDIF تواريخ">
+<div class="fc-head"><span class="badge p">TODAY</span><span class="badge p" style="margin-right:4px">NOW</span><span class="badge p" style="margin-right:4px">DATEDIF</span><div class="fc-title"><h3>دوال التواريخ الكاملة</h3><p>📅 حساب الأعمار والفترات الزمنية</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال التواريخ — بيانات الموظفين</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">C2</span><span class="fx">fx</span><span class="formula-txt">=DATEDIF(B2,TODAY(),"Y")</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div><div class="xl-col-h">C</div><div class="xl-col-h">D</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">الاسم</div><div class="xl-cell hdr">تاريخ الميلاد</div><div class="xl-cell hdr">العمر</div><div class="xl-cell hdr">سنوات الخدمة</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">خالد</div><div class="xl-cell">1990/05/15</div><div class="xl-cell result selected">36</div><div class="xl-cell result">9</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">سارة</div><div class="xl-cell">1995/11/22</div><div class="xl-cell result">30</div><div class="xl-cell result">5</div></div>
+    <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell hdr">اليوم</div><div class="xl-cell formula">=TODAY()</div><div class="xl-cell result">2026/06/29</div></div>
+    <div class="xl-row"><div class="xl-row-num">5</div><div class="xl-cell hdr">الوقت</div><div class="xl-cell formula">=NOW()</div><div class="xl-cell result">2026/06/29 14:30</div></div>
+  </div>
+  <div class="syntax"><span class="kw">=DATEDIF(</span><span class="str">B2</span>, <span class="kw">TODAY()</span>, <span class="str">"Y"</span><span class="kw">)</span> <span class="cmt">// سنوات</span><br><span class="kw">=YEAR(</span><span class="str">A2</span><span class="kw">)</span> / <span class="kw">MONTH(</span><span class="str">A2</span><span class="kw">)</span> / <span class="kw">DAY(</span><span class="str">A2</span><span class="kw">)</span><br><span class="kw">=NETWORKDAYS(</span><span class="str">A2</span>, <span class="str">B2</span><span class="kw">)</span> <span class="cmt">// أيام العمل</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: عمر شخص بالتنسيق "36 سنة و 5 أشهر" <span>▼ أظهر الحل</span></button>
+  <div class="sol-body"><code style="color:var(--acc2)">=DATEDIF(A2,TODAY(),"Y")&" سنة و "&DATEDIF(A2,TODAY(),"YM")&" شهر"</code></div>
+</div></div>
+
+
+<!-- ROUND FAMILY -->
+<div class="fc" id="fc-ROUND" data-cat="round" data-name="ROUND تقريب">
+<div class="fc-head"><span class="badge g">ROUND</span><div class="fc-title"><h3>دوال التقريب</h3><p>🔢 ROUND / ROUNDUP / ROUNDDOWN</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال ROUND — تقريب الأسعار النهائية</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">C2</span><span class="fx">fx</span><span class="formula-txt">=ROUND(B2,2)</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div><div class="xl-col-h">C</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">المنتج</div><div class="xl-cell hdr">السعر قبل التقريب</div><div class="xl-cell hdr">بعد التقريب</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">قلم فاخر</div><div class="xl-cell number">14.6666</div><div class="xl-cell result selected">14.67</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">دفتر</div><div class="xl-cell number">9.3333</div><div class="xl-cell formula">=ROUND(B3,2)</div></div>
+  </div>
+  <div class="syntax"><span class="kw">=ROUND(</span><span class="param">14.6666</span>, <span class="num">2</span><span class="kw">)</span> → <span class="num">14.67</span> <span class="cmt">// تقريب عادي لأقرب قيمة</span><br><span class="kw">=ROUNDUP(</span><span class="param">14.61</span>, <span class="num">0</span><span class="kw">)</span> → <span class="num">15</span> <span class="cmt">// يقرّب للأعلى دائماً</span><br><span class="kw">=ROUNDDOWN(</span><span class="param">14.99</span>, <span class="num">0</span><span class="kw">)</span> → <span class="num">14</span> <span class="cmt">// يقرّب للأسفل دائماً</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: متجر يريد أسعاراً تنتهي بـ.99 دائماً، أي دالة تناسبه؟ <span>▼ أظهر الحل</span></button>
+  <div class="sol-body"><strong style="color:var(--acc)">الإجابة: ROUNDUP</strong> ثم طرح 0.01 — لأن التقريب العادي (ROUND) قد يقرّب للأسفل أحياناً، بينما ROUNDUP يضمن دائماً سعراً لا يقل عن التكلفة المحسوبة.</div>
+  <div class="tip"><strong>💡 جرّبها فوراً:</strong> افتح <a href="#" onclick="openRoundModal();return false;" style="color:var(--acc);text-decoration:underline;">الحاسبة التفاعلية للتقريب</a> واكتب أي رقم لترى الفروقات الأربعة معاً لحظياً.</div>
+</div></div>
+
+<!-- EXTRACT FAMILY (already have LEFT/RIGHT/MID under text — هنا نركز على أدوات استخراج متقدمة) -->
+<div class="fc" id="fc-FIND" data-cat="extract" data-name="FIND SEARCH استخراج">
+<div class="fc-head"><span class="badge g">FIND / SEARCH</span><div class="fc-title"><h3>استخراج بيانات متغيرة الطول</h3><p>🗂️ إيجاد موضع رمز داخل نص لاستخراج ديناميكي</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال FIND + MID — استخراج الاسم قبل الشرطة</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">B2</span><span class="fx">fx</span><span class="formula-txt">=LEFT(A2,FIND("-",A2)-1)</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">النص الأصلي</div><div class="xl-cell hdr">الاسم فقط</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">أحمد-قسم المبيعات</div><div class="xl-cell result selected">أحمد</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">فاطمة الزهراني-الموارد البشرية</div><div class="xl-cell formula">=LEFT(A3,FIND("-",A3)-1)</div></div>
+  </div>
+  <div class="syntax"><span class="kw">=FIND(</span><span class="str">"-"</span>, <span class="param">A2</span><span class="kw">)</span> → موضع الشرطة رقمياً<br><span class="kw">=LEFT(</span><span class="param">A2</span>, <span class="kw">FIND(</span><span class="str">"-"</span>,<span class="param">A2</span><span class="kw">)</span>-1<span class="kw">)</span> <span class="cmt">// يستخرج كل ما قبل الشرطة أياً كان طوله</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: لماذا لا نستخدم LEFT(A2,5) مباشرة هنا؟ <span>▼ أظهر الحل</span></button>
+  <div class="sol-body"><strong style="color:var(--acc)">الإجابة:</strong> لأن أسماء الموظفين أطوال مختلفة — "أحمد" 4 أحرف و"فاطمة الزهراني" أطول بكثير. رقم ثابت مثل 5 سيقطع بعض الأسماء أو يترك حروفاً زائدة من أسماء أخرى. FIND تحسب الموضع الصحيح ديناميكياً لكل صف على حدة.</div>
+  <div class="tip"><strong>💡 نصيحة:</strong> فرّق بين <code>FIND</code> (حساسة لحالة الأحرف) و<code>SEARCH</code> (غير حساسة) — استخدم SEARCH إذا كان الرمز قد يظهر بحرف كبير أو صغير.</div>
+</div></div>
+
+<!-- CHOICE FAMILY -->
+<div class="fc" id="fc-CHOOSE" data-cat="choice" data-name="CHOOSE SWITCH اختيار">
+<div class="fc-head"><span class="badge g">CHOOSE / SWITCH</span><div class="fc-title"><h3>الاختيار من عدة قيم</h3><p>🎯 بديل أنظف من IF المتداخلة الطويلة</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال SWITCH — تصنيف تقييم الأداء برقم</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">B2</span><span class="fx">fx</span><span class="formula-txt">=SWITCH(A2,1,"ضعيف",2,"مقبول",3,"جيد",4,"ممتاز")</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">رمز التقييم</div><div class="xl-cell hdr">الوصف</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell number">3</div><div class="xl-cell result selected">جيد</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell number">4</div><div class="xl-cell formula">=SWITCH(A3,1,"ضعيف",2,"مقبول",3,"جيد",4,"ممتاز")</div></div>
+  </div>
+  <div class="syntax"><span class="kw">=CHOOSE(</span><span class="param">2</span>, <span class="str">"الأحد"</span>, <span class="str">"الاثنين"</span>, <span class="str">"الثلاثاء"</span><span class="kw">)</span> → <span class="str">"الاثنين"</span> <span class="cmt">// يختار العنصر الثاني</span><br><span class="kw">=SWITCH(</span><span class="param">A2</span>, <span class="num">1</span>,<span class="str">"ضعيف"</span>, <span class="num">2</span>,<span class="str">"مقبول"</span>, <span class="cmt">...</span><span class="kw">)</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: متى تُفضّل SWITCH على IFS؟ <span>▼ أظهر الحل</span></button>
+  <div class="sol-body"><strong style="color:var(--acc)">الإجابة:</strong> عندما تقارن قيمة واحدة بعدة قيم محددة بالضبط (مثل رمز 1، 2، 3، 4) — SWITCH أقصر وأوضح. أما IFS فهي أنسب للشروط المركّبة (أكبر من، أصغر من) وليس فقط المطابقة التامة.</div>
+  <div class="tip"><strong>💡 اختصار:</strong> CHOOSE مفيدة جداً مع أرقام الأشهر لعرض أسماء الأشهر بالعربية مباشرة دون جدول مساعد.</div>
+</div></div>
+
+<!-- CHECK / IS FUNCTIONS -->
+<div class="fc" id="fc-ISNUMBER" data-cat="check" data-name="ISNUMBER ISTEXT ISBLANK تحقق">
+<div class="fc-head"><span class="badge g">IS...</span><div class="fc-title"><h3>دوال التحقق من نوع البيانات</h3><p>✅ ISNUMBER / ISTEXT / ISBLANK / ISERROR</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال ISNUMBER — فحص جودة إدخال بيانات</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">B2</span><span class="fx">fx</span><span class="formula-txt">=IF(ISNUMBER(A2),"صحيح","خطأ إدخال")</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">القيمة المُدخلة</div><div class="xl-cell hdr">حالة الفحص</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell number">1500</div><div class="xl-cell result selected">صحيح</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">"غير متوفر"</div><div class="xl-cell formula">خطأ إدخال</div></div>
+  </div>
+  <div class="syntax"><span class="kw">=ISNUMBER(</span><span class="param">A2</span><span class="kw">)</span> → <span class="num">TRUE</span>/<span class="num">FALSE</span><br><span class="kw">=ISBLANK(</span><span class="param">A2</span><span class="kw">)</span> <span class="cmt">// هل الخلية فارغة تماماً؟</span><br><span class="kw">=ISERROR(</span><span class="param">A2</span><span class="kw">)</span> <span class="cmt">// هل تحتوي أي نوع خطأ؟</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: كيف تفحص عمود كامل به 500 صف بحثاً عن أخطاء إدخال قبل التحليل؟ <span>▼ أظهر الحل</span></button>
+  <div class="sol-body"><strong style="color:var(--acc)">الإجابة:</strong> <code>=COUNTIF(A2:A501,"") + SUMPRODUCT(--NOT(ISNUMBER(A2:A501)))</code> أو أبسط: عمود مساعد بصيغة ISNUMBER لكل صف ثم فلترة النتائج FALSE لمراجعتها يدوياً.</div>
+  <div class="tip"><strong>💡 نصيحة عملية:</strong> جرّب <a href="#" onclick="openErrorCheckModal();return false;" style="color:var(--acc);text-decoration:underline;">تقرير فحص جودة البيانات التفاعلي</a> لرؤية هذا المبدأ مطبقاً فعلياً على بيانات حقيقية.</div>
+</div></div>
+
+<!-- FINANCE FAMILY -->
+<div class="fc" id="fc-NPV" data-cat="finance" data-name="NPV IRR PMT مالية">
+<div class="fc-head"><span class="badge g">NPV / IRR</span><div class="fc-title"><h3>الدوال المالية للجدوى الاقتصادية</h3><p>💰 تقييم المشاريع الاستثمارية بمعايير مالية دقيقة</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال NPV — تقييم مشروع استثماري 3 سنوات</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">B6</span><span class="fx">fx</span><span class="formula-txt">=NPV(10%,B3:B5)+B2</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">البند</div><div class="xl-cell hdr">القيمة</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">الاستثمار الأولي</div><div class="xl-cell number">-100,000</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">تدفق السنة 1</div><div class="xl-cell number">40,000</div></div>
+    <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell">تدفق السنة 2</div><div class="xl-cell number">45,000</div></div>
+    <div class="xl-row"><div class="xl-row-num">5</div><div class="xl-cell">تدفق السنة 3</div><div class="xl-cell number">50,000</div></div>
+    <div class="xl-row"><div class="xl-row-num">6</div><div class="xl-cell hdr">NPV</div><div class="xl-cell result selected">≈ 12,780</div></div>
+  </div>
+  <div class="syntax"><span class="kw">=NPV(</span><span class="param">10%</span>, <span class="str">B3:B5</span><span class="kw">)</span>+<span class="param">B2</span> <span class="cmt">// نضيف الاستثمار الأولي خارج الدالة</span><br><span class="kw">=IRR(</span><span class="str">B2:B5</span><span class="kw">)</span> <span class="cmt">// معدل العائد الذي يجعل NPV = صفر</span><br><span class="kw">=PMT(</span><span class="param">5%/12</span>, <span class="param">36</span>, <span class="param">-50000</span><span class="kw">)</span> <span class="cmt">// قسط شهري لقرض 50 ألف على 3 سنوات</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: NPV هنا موجب — ماذا يعني هذا عملياً للمستثمر؟ <span>▼ أظهر الحل</span></button>
+  <div class="sol-body"><strong style="color:var(--acc)">الإجابة:</strong> NPV موجب يعني أن المشروع يُتوقع أن يحقق عائداً أعلى من معدل الخصم المطلوب (10% هنا)، أي أنه يضيف قيمة حقيقية بعد احتساب تكلفة الفرصة البديلة — قرار الاستثمار إيجابي مبدئياً.</div>
+  <div class="tip"><strong>💡 جرّبها فوراً:</strong> افتح <a href="#" onclick="openFinanceModal();return false;" style="color:var(--acc);text-decoration:underline;">الحاسبة المالية السريعة</a> لهامش الربح والخصم، أو تبويب <a href="#" onclick="ST('dash');return false;" style="color:var(--acc);text-decoration:underline;">لوحة التحكم المالية</a> لرؤية NPV وIRR الحقيقيين محسوبين على بيانات شهرية كاملة.</div>
+</div></div>
+<div class="fc" id="fc-PVFV" data-cat="finance" data-name="PV FV مالية قيمة حالية مستقبلية">
+<div class="fc-head"><span class="badge g">PV / FV</span><div class="fc-title"><h3>القيمة الحالية والمستقبلية</h3><p>💰 تحليل الاستثمار والادخار عبر الزمن</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال FV — قيمة إيداع شهري بعد 5 سنوات</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">B4</span><span class="fx">fx</span><span class="formula-txt">=FV(6%/12,60,-1000)</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">البند</div><div class="xl-cell hdr">القيمة</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">معدل الفائدة السنوي</div><div class="xl-cell number">6%</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">الإيداع الشهري</div><div class="xl-cell number">-1,000</div></div>
+    <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell hdr">القيمة المستقبلية بعد 5 سنوات</div><div class="xl-cell result selected">≈ 69,770</div></div>
+  </div>
+  <div class="syntax"><span class="kw">=FV(</span><span class="param">6%/12</span>, <span class="param">60</span>, <span class="param">-1000</span><span class="kw">)</span> <span class="cmt">// معدل شهري، عدد الأشهر (5×12)، قيمة الإيداع سالبة لأنها تدفّق خارج</span><br><span class="kw">=PV(</span><span class="param">8%</span>, <span class="param">10</span>, <span class="param">0</span>, <span class="param">-50000</span><span class="kw">)</span> <span class="cmt">// كم يجب استثماره اليوم للوصول لـ 50,000 بعد 10 سنوات</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: ليش الإيداع الشهري مكتوب بإشارة سالبة؟ <span>▼ أظهر الحل</span></button>
+  <div class="sol-body"><strong style="color:var(--acc)">الإجابة:</strong> Excel يتعامل مع التدفقات النقدية باتجاهين: الأموال الخارجة من جيبك (إيداع/سداد) تُكتب سالبة، والأموال الداخلة إليك (نتيجة FV) تظهر موجبة. لو كتبتها موجبة بالخطأ ستظهر النتيجة سالبة وتبدو وكأنها خسارة رغم أنها ربح فعلي.</div>
+  <div class="tip"><strong>💡 نصيحة احترافية:</strong> استخدم PV لتقييم "كم يساوي اليوم" مبلغ مستقبلي (مفيد لتفاوض تسوية دفعة مقدمة)، وFV لتقييم "كم سينمو" ادخار أو استثمار حالي — الاثنتان أساس أي نموذج تمويل شخصي أو قرار قرض.</div>
+</div></div>
+
+<div class="fc" id="fc-SUMPRODUCT" data-cat="math" data-name="SUMPRODUCT ضرب وجمع مصفوفات">
+<div class="fc-head"><span class="badge o">SUMPRODUCT</span><div class="fc-title"><h3>ضرب وجمع المصفوفات دفعة واحدة</h3><p>🧮 حساب الإجمالي وشروط متعددة بدون تعقيد</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال — إجمالي فاتورة (كمية × سعر) لعدة أصناف</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">D5</span><span class="fx">fx</span><span class="formula-txt">=SUMPRODUCT(B2:B4,C2:C4)</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div><div class="xl-col-h">C</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">الصنف</div><div class="xl-cell hdr">الكمية</div><div class="xl-cell hdr">السعر</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">قلم</div><div class="xl-cell number">10</div><div class="xl-cell number">5</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">دفتر</div><div class="xl-cell number">6</div><div class="xl-cell number">12</div></div>
+    <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell">حقيبة</div><div class="xl-cell number">3</div><div class="xl-cell number">80</div></div>
+    <div class="xl-row"><div class="xl-row-num">5</div><div class="xl-cell hdr">الإجمالي</div><div class="xl-cell result selected" style="grid-column:span 2;">= 542</div></div>
+  </div>
+  <div class="syntax"><span class="kw">=SUMPRODUCT(</span><span class="str">B2:B4</span>,<span class="str">C2:C4</span><span class="kw">)</span> <span class="cmt">// (10×5)+(6×12)+(3×80) = 542 بصيغة واحدة فقط</span><br><span class="kw">=SUMPRODUCT((</span><span class="str">A2:A100</span>=<span class="str">"الرياض"</span><span class="kw">)*(</span><span class="str">B2:B100</span>=<span class="str">"2026"</span><span class="kw">)*</span><span class="str">C2:C100</span><span class="kw">)</span> <span class="cmt">// بديل SUMIFS لحساب شروط معقدة يدوياً</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: ما الفرق بينها وبين كتابة =B2*C2+B3*C3+B4*C4 يدوياً؟ <span>▼ أظهر الحل</span></button>
+  <div class="sol-body"><strong style="color:var(--acc)">الإجابة:</strong> النتيجة نفسها لكن SUMPRODUCT تعمل تلقائياً على آلاف الصفوف بصيغة واحدة قابلة للسحب، ولا تحتاج تعديل يدوي عند إضافة صفوف جديدة — ميزتها الحقيقية تظهر مع البيانات الكبيرة والشروط المركبة.</div>
+  <div class="tip"><strong>💡 نصيحة احترافية:</strong> لا تحتاج الضغط على CTRL+SHIFT+ENTER معها كباقي صيغ المصفوفات القديمة — تعمل كصيغة عادية، وهذا سبب شهرتها كأداة "سحرية" لدى المحللين.</div>
+</div></div>
+
+<div class="fc" id="fc-RANK" data-cat="math" data-name="RANK ترتيب تصنيف">
+<div class="fc-head"><span class="badge o">RANK.EQ</span><div class="fc-title"><h3>ترتيب القيم ضمن مجموعة</h3><p>🏆 تصنيف الأداء دون فرز الجدول يدوياً</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال — ترتيب مبيعات الموظفين تنازلياً</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">C2</span><span class="fx">fx</span><span class="formula-txt">=RANK.EQ(B2,$B$2:$B$5,0)</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div><div class="xl-col-h">C</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">الموظف</div><div class="xl-cell hdr">المبيعات</div><div class="xl-cell hdr">الترتيب</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">سارة</div><div class="xl-cell number">45,000</div><div class="xl-cell result selected">2</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">خالد</div><div class="xl-cell number">62,000</div><div class="xl-cell result">1</div></div>
+    <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell">منى</div><div class="xl-cell number">30,000</div><div class="xl-cell result">4</div></div>
+    <div class="xl-row"><div class="xl-row-num">5</div><div class="xl-cell">فهد</div><div class="xl-cell number">38,000</div><div class="xl-cell result">3</div></div>
+  </div>
+  <div class="syntax"><span class="kw">=RANK.EQ(</span><span class="param">B2</span>, <span class="str">$B$2:$B$5</span>, <span class="param">0</span><span class="kw">)</span> <span class="cmt">// آخر وسيط 0 = تنازلي (الأعلى = 1)، ضع 1 للتصاعدي</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: لماذا وضعنا $ حول نطاق B2:B5 فقط ولم نضعها حول B2؟ <span>▼ أظهر الحل</span></button>
+  <div class="sol-body"><strong style="color:var(--acc)">الإجابة:</strong> عند سحب الصيغة للأسفل، نريد B2 أن تتغير لكل موظف (B2 ثم B3 ثم B4...) بينما يجب أن يبقى نطاق المقارنة $B$2:$B$5 ثابتاً دائماً ليقارن كل موظف بنفس المجموعة الكاملة — لو لم نُثبّته لتغيّر النطاق مع كل سحب وأعطى نتائج خاطئة.</div>
+  <div class="tip"><strong>💡 نصيحة احترافية:</strong> عند تساوي قيمتين، RANK.EQ تُعطيهما نفس الترتيب وتقفز الرقم التالي (مثل 1، 2، 2، 4)، بينما RANK.AVG تُعطي متوسط الترتيبين المتساويين (1، 2.5، 2.5، 4) — استخدمها حسب طبيعة تقريرك.</div>
+</div></div>
+
+<div class="fc" id="fc-TEXTVALUE" data-cat="text" data-name="TEXT VALUE تحويل نص رقم تنسيق">
+<div class="fc-head"><span class="badge t">TEXT / VALUE</span><div class="fc-title"><h3>تحويل الأرقام إلى نص منسّق والعكس</h3><p>🔤 عرض احترافي للتواريخ والأرقام داخل الجمل</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال — دمج جملة تحتوي تاريخ ومبلغ منسّقين</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">C2</span><span class="fx">fx</span><span class="formula-txt">="تقرير "&TEXT(A2,"mmmm yyyy")&" بإجمالي "&TEXT(B2,"#,##0")&" ر.س"</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div><div class="xl-col-h">C</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">التاريخ</div><div class="xl-cell hdr">المبلغ</div><div class="xl-cell hdr">النتيجة</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">2026-07-01</div><div class="xl-cell number">125000</div><div class="xl-cell result selected">تقرير يوليو 2026 بإجمالي 125,000 ر.س</div></div>
+  </div>
+  <div class="syntax"><span class="kw">=TEXT(</span><span class="param">A2</span>,<span class="str">"mmmm yyyy"</span><span class="kw">)</span> <span class="cmt">// يحوّل التاريخ إلى "يوليو 2026" كنص</span><br><span class="kw">=VALUE(</span><span class="str">"125,000"</span><span class="kw">)</span> <span class="cmt">// يحوّل نصاً يمثل رقماً إلى رقم فعلي قابل للجمع</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: لماذا لا يعمل SUM على عمود أرقام مستورد من نظام خارجي أحياناً؟ <span>▼ أظهر الحل</span></button>
+  <div class="sol-body"><strong style="color:var(--acc)">الإجابة:</strong> غالباً لأن الأرقام مخزّنة كنص (Text) وليست أرقاماً فعلية — يظهر هذا كمحاذاة الأرقام لليسار بدل اليمين. الحل: لفّها بدالة VALUE، أو استخدم Text to Columns، أو اضربها ×1 لتحويلها فوراً لأرقام قابلة للحساب.</div>
+  <div class="tip"><strong>💡 نصيحة احترافية:</strong> TEXT ضرورية جداً عند دمج أرقام/تواريخ داخل جملة نصية بـ & أو TEXTJOIN، لأن الدمج المباشر بدونها يُظهر الرقم التسلسلي الخام للتاريخ (مثل 46204) بدل الشكل المقروء.</div>
+</div></div>
+
+<div class="fc" id="fc-SUBTOTAL" data-cat="cond" data-name="SUBTOTAL جمع مع تجاهل المخفي فلترة">
+<div class="fc-head"><span class="badge p">SUBTOTAL</span><div class="fc-title"><h3>حسابات تتجاهل الصفوف المخفية بالفلتر</h3><p>📊 أرقام دقيقة داخل الجداول المُفلترة</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال — إجمالي المبيعات بعد فلترة فرع "جدة" فقط</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">B6</span><span class="fx">fx</span><span class="formula-txt">=SUBTOTAL(109,B2:B5)</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">الفرع</div><div class="xl-cell hdr">المبيعات</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">جدة</div><div class="xl-cell number">20,000</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell" style="opacity:.35;">الرياض (مخفي)</div><div class="xl-cell number" style="opacity:.35;">55,000</div></div>
+    <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell">جدة</div><div class="xl-cell number">15,000</div></div>
+    <div class="xl-row"><div class="xl-row-num">5</div><div class="xl-cell" style="opacity:.35;">الدمام (مخفي)</div><div class="xl-cell number" style="opacity:.35;">30,000</div></div>
+    <div class="xl-row"><div class="xl-row-num">6</div><div class="xl-cell hdr">SUBTOTAL</div><div class="xl-cell result selected">35,000 (وليس 120,000)</div></div>
+  </div>
+  <div class="syntax"><span class="kw">=SUBTOTAL(</span><span class="param">109</span>, <span class="str">B2:B5</span><span class="kw">)</span> <span class="cmt">// 109 = SUM يتجاهل المخفي بالفلتر، 9 = SUM يشمل حتى المخفي يدوياً</span><br><span class="kw">=SUBTOTAL(</span><span class="param">101</span>, <span class="str">B2:B5</span><span class="kw">)</span> <span class="cmt">// 101 = AVERAGE بنفس منطق تجاهل الفلتر</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: لماذا أعطت SUM نتيجة 120,000 بينما SUBTOTAL أعطت 35,000؟ <span>▼ أظهر الحل</span></button>
+  <div class="sol-body"><strong style="color:var(--acc)">الإجابة:</strong> SUM تجمع كل الخلايا داخل النطاق سواء كانت مخفية بالفلتر أو ظاهرة، بينما SUBTOTAL برقم 109 تتجاهل تلقائياً أي صف أخفاه الفلتر (لكنها لا تتجاهل الإخفاء اليدوي عبر Hide Rows، فقط الفلتر). لهذا يظهر شريط الحالة السفلي في Excel رقماً مختلفاً أحياناً عن SUM العادية.</div>
+  <div class="tip"><strong>💡 نصيحة احترافية:</strong> Excel يستخدم SUBTOTAL تلقائياً عند الضغط على زر "مجموع تلقائي" أسفل جدول تم تفعيل الفلتر عليه (Ctrl+Shift+L) — لهذا تراها كثيراً في تقارير الفلترة الجاهزة دون أن تكتبها بنفسك.</div>
+</div></div>
+
+<div class="fc" id="fc-NETWORKDAYS" data-cat="date" data-name="NETWORKDAYS WORKDAY ايام عمل اجازات">
+<div class="fc-head"><span class="badge v">NETWORKDAYS</span><div class="fc-title"><h3>حساب أيام العمل الفعلية والمواعيد</h3><p>📅 استبعاد عطلات نهاية الأسبوع تلقائياً</p></div></div>
+<div class="fc-body">
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">مثال — مدة تنفيذ مشروع بأيام عمل فعلية</span></div>
+  <div class="xl-formula-bar"><span class="cell-ref">C2</span><span class="fx">fx</span><span class="formula-txt">=NETWORKDAYS(A2,B2)</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div><div class="xl-col-h">C</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">البداية</div><div class="xl-cell hdr">النهاية</div><div class="xl-cell hdr">أيام العمل</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">2026-07-01</div><div class="xl-cell">2026-07-15</div><div class="xl-cell result selected">11</div></div>
+  </div>
+  <div class="syntax"><span class="kw">=NETWORKDAYS(</span><span class="param">A2</span>, <span class="param">B2</span><span class="kw">)</span> <span class="cmt">// تستبعد الجمعة والسبت تلقائياً (14 يوم تقويمي → 11 يوم عمل)</span><br><span class="kw">=NETWORKDAYS.INTL(</span><span class="param">A2</span>, <span class="param">B2</span>, <span class="param">1</span>, <span class="str">Holidays</span><span class="kw">)</span> <span class="cmt">// يقبل نطاق إجازات رسمية إضافية ونمط عطلة أسبوعية مخصص</span><br><span class="kw">=WORKDAY(</span><span class="param">A2</span>, <span class="param">10</span><span class="kw">)</span> <span class="cmt">// تاريخ التسليم بعد 10 أيام عمل من البداية</span></div>
+  <button class="sol-btn" onclick="toggleSol(this)">🧩 تحدي: كيف تستبعد إجازة العيد أيضاً وليس فقط عطلة نهاية الأسبوع؟ <span>▼ أظهر الحل</span></button>
+  <div class="sol-body"><strong style="color:var(--acc)">الإجابة:</strong> استخدم NETWORKDAYS.INTL مع وسيط ثالث اختياري هو نطاق يحتوي تواريخ الإجازات الرسمية (مثل عيد الفطر والأضحى)، وستُستبعد تلقائياً من الحساب بجانب نهاية الأسبوع الافتراضية.</div>
+  <div class="tip"><strong>💡 نصيحة احترافية:</strong> هذه الدوال أساسية لأي جدول متابعة مشاريع (Project Tracker) لحساب الموعد النهائي الحقيقي أو مدة التنفيذ الفعلية دون تضليل الأرقام بأيام العطل.</div>
+</div></div>
+
+</div><!-- end fn-grid -->
+</div><!-- fn-main -->
+
+<!-- ══════════════ ANALYST'S MINDSET SIDEBAR ══════════════ -->
+<aside class="analyst-sidebar" id="analystSidebar">
+  <div class="as-handle" onclick="document.getElementById('analystSidebar').classList.toggle('open')">
+    <span style="font-weight:800;">🧠 عقلية المحلل — دليلك الذكي</span>
+    <span style="color:var(--acc);">▲</span>
+  </div>
+  <div style="font-weight:800;margin-bottom:.6rem;display:flex;align-items:center;gap:6px;" class="as-title-desktop">🧠 عقلية المحلل</div>
+
+  <div class="as-context" id="asContext">
+    <b>💡 نصيحة مرتبطة بما تتصفحه الآن:</b><br>
+    ابدأ بتصفح أي دالة، وستظهر هنا نصيحة تحليلية مرتبطة بها مباشرة.
+  </div>
+
+  <div class="as-tabs">
+    <span class="as-tab active" onclick="asTab('think',this)">🧭 التفكير</span>
+    <span class="as-tab" onclick="asTab('client',this)">🗺️ العميل</span>
+    <span class="as-tab" onclick="asTab('error',this)">🛠️ الأخطاء</span>
+  </div>
+
+  <!-- PANEL 1: STRATEGIC THINKING -->
+  <div class="as-panel active" id="as-think">
+    <h4>كيف يفكر المحلل قبل فتح أي ملف بيانات؟</h4>
+    <p>أخطر عادة يقع فيها المبتدئون هي فتح الإكسل وبدء "التعامل مع الأرقام" فوراً. المحلل المحترف يؤجل لوحة المفاتيح، ويطرح على نفسه (وعلى العميل) هذه الأسئلة أولاً:</p>
+    <ul>
+      <li><b>ما القرار</b> الذي سيُتخذ بناءً على هذا التحليل؟ إن لم يوجد قرار محدد، فالتحليل زخرفة لا قيمة له.</li>
+      <li><b>من صاحب المشكلة الحقيقي؟</b> "انخفاض المبيعات" قد يكون عرَضاً لمشكلة تسويق، تسعير، أو حتى جودة منتج — والبيانات وحدها لن تخبرك بذلك، لا بد من سؤال العميل.</li>
+      <li><b>ما مقياس النجاح؟</b> حدّد رقماً أو نسبة واضحة تُثبت أن التحليل نجح، قبل أن تكتب أول صيغة.</li>
+      <li><b>ما أسوأ قرار</b> يمكن أن يُتخذ لو كانت بياناتك خاطئة؟ هذا يحدد مستوى الدقة والتحقق المطلوب فعلاً.</li>
+    </ul>
+    <div class="as-info"><b>🏆 نصيحة ذهبية:</b> اكتب "سؤال العمل" (Business Question) في سطر واحد أعلى ملف الإكسل قبل أي خلية بيانات. كل صيغة تكتبها لاحقاً يجب أن تخدم هذا السطر مباشرة، وإلا فاحذفها.</div>
+    <div class="as-case"><b>تطبيق في الواقع:</b> في شركات التجزئة الكبرى، لا يبدأ محلل البيانات بتحليل "لماذا انخفضت المبيعات 15%" بفتح Pivot Table مباشرة، بل يجتمع أولاً مع فريق المبيعات ليعرف: هل انخفض عدد الزبائن، أم متوسط الفاتورة، أم كلاهما في فرع معين؟ السؤال الصحيح يوفر أسابيع من التحليل العشوائي.</div>
+  </div>
+
+  <!-- PANEL 2: CLIENT ROADMAP -->
+  <div class="as-panel" id="as-client">
+    <h4>خارطة طريق التعامل مع العميل</h4>
+    <ul>
+      <li><b>1) اكتشاف:</b> اسأل عن القرار المطلوب اتخاذه، وليس فقط "التقرير المطلوب". اطلب رؤية عينة حقيقية من البيانات مبكراً — غالباً ما تكتشف مشاكل الجودة هنا قبل أن تُفاجأ بها لاحقاً.</li>
+      <li><b>2) استنباط المتطلبات:</b> حوّل كلام العميل الغامض ("أريد أن أفهم أداءنا") إلى أسئلة قابلة للقياس ("ما نسبة نمو الإيراد شهرياً لكل فرع مقارنة بالربع السابق؟").</li>
+      <li><b>3) نموذج أولي سريع (Prototype):</b> اعرض تحليلاً أولياً بسيطاً خلال أيام لا أسابيع، ليصحح العميل مساره معك بدلاً من مفاجأته بعمل شهر كامل قد لا يخدم حاجته الفعلية.</li>
+      <li><b>4) العرض بلغة الأعمال:</b> عند عرض النتائج، ابدأ دائماً بـ "ماذا يعني هذا لقرارك؟" ثم اعرض الرقم — لا العكس. الرسم البياني وسيلة لخدمة القرار، وليس هو الهدف.</li>
+      <li><b>5) التوصية لا الوصف:</b> لا تكتفِ بعرض "المبيعات انخفضت في الفرع الشرقي"، بل أضف "أوصي بمراجعة التسعير في هذا الفرع خلال أسبوعين لأن الفجوة تتسع".</li>
+    </ul>
+    <div class="as-info"><b>🏆 نصيحة ذهبية:</b> في كل اجتماع عرض نتائج، ابدأ بشريحة واحدة عنوانها "الخلاصة التنفيذية" تحتوي جملة واحدة فقط تجيب: ماذا وجدنا، وماذا نوصي أن يُفعل؟ التفاصيل تأتي بعدها لمن أراد التعمق.</div>
+    <div class="as-case"><b>تطبيق في الواقع:</b> في الاستشارات المالية، لا تُقاس قيمة المحلل بعدد الجداول التي أنتجها، بل بعدد القرارات الصحيحة التي اتُّخذت بسببه. تقرير من صفحة واحدة يقود لقرار صحيح أثمن من ملف Excel من 40 شيت لا يُقرأ.</div>
+  </div>
+
+  <!-- PANEL 3: ERROR HANDLING FRAMEWORK -->
+  <div class="as-panel" id="as-error">
+    <h4>من "خطأ في الجدول" إلى "فرصة تحسين"</h4>
+    <p>عند مواجهة بيانات غريبة (قيم مفقودة، أرقام شاذة، تكرار)، اتبع هذا الإطار بدل تجاهل الخطأ أو حذفه مباشرة:</p>
+    <ul>
+      <li><b>1) لا تحذف — وثّق:</b> سجّل أين ظهر الخطأ ومتى، قبل أي تصحيح. الخطأ نفسه قد يكون معلومة (مثلاً: كل الفروع الشمالية تفتقد بيانات يوم الجمعة — هل هناك خلل في نظام الإدخال هناك تحديداً؟).</li>
+      <li><b>2) اسأل "لماذا" ثلاث مرات:</b> لماذا هذا الرقم شاذ؟ → خطأ إدخال يدوي. لماذا يحدث خطأ الإدخال هنا تحديداً؟ → لا يوجد تحقق (Validation) في النظام. لماذا لا يوجد تحقق؟ → غالباً هذه هي المشكلة الحقيقية التي تستحق تقريراً منفصلاً للعميل.</li>
+      <li><b>3) قِس الأثر قبل الإصلاح:</b> هل هذا الخطأ يغيّر القرار النهائي فعلاً؟ إن كان تأثيره ضئيلاً، وثّقه ومر — لا تُنفق وقتك في تصحيح ما لا يغيّر النتيجة.</li>
+      <li><b>4) حوّله لتوصية:</b> إن تكرر نمط الخطأ، هذه فرصة ذهبية: أخبر العميل أن تحسين جودة إدخال البيانات في نقطة معينة سيوفر عليه ساعات تحليل مستقبلية ويرفع دقة قراراته.</li>
+    </ul>
+    <div class="as-info"><b>🏆 نصيحة ذهبية:</b> افتح دائماً بشيت منفصل باسم "سجل جودة البيانات" (Data Quality Log) يوثّق كل مشكلة واجهتها وكيف عالجتها. هذا يبني ثقة العميل بك، ويوفر عليك تكرار نفس التحقيقات في كل تقرير جديد.</div>
+    <div class="as-case"><b>تطبيق في الواقع:</b> في قطاع التأمين، اكتشاف أن نسبة معينة من طلبات المطالبات تحمل تاريخ ميلاد غير منطقي لم يكن مجرد "خطأ يُصحَّح"، بل كشف عن ثغرة في نموذج الإدخال الإلكتروني أدت لاحقاً إلى إعادة تصميم النموذج بالكامل — تحول الخطأ إلى مشروع تحسين حقيقي.</div>
+  </div>
+
+</aside>
+
+</div><!-- fn-layout -->
+
+
+</div><!-- end sec-fn -->
+
+<!-- ══════════════ PIVOT TABLE SECTION ══════════════ -->
+<div class="sec" id="sec-pv">
+<div class="sec-title">📊 Pivot Table — الجدول المحوري</div>
+
+<!-- PIVOT SEARCH -->
+<div class="pv-search-wrap">
+  <input class="pv-search" id="pvSrch" placeholder="🔍 ابحث في محتوى Pivot Table... مثال: Slicer أو Calculated Field أو الفلتر" autocomplete="off" oninput="pvSearch(this.value)" onfocus="pvSearch(this.value)" onblur="setTimeout(()=>document.getElementById('pvRes').classList.remove('open'),200)">
+  <div class="pv-results" id="pvRes"></div>
+</div>
+<div class="pv-detail" id="pvDetail" style="display:none;background:var(--card);border:1px solid rgba(178,127,255,0.4);border-radius:14px;padding:1.3rem;margin-bottom:1.2rem;animation:secFade .3s ease;"></div>
+
+<div class="pv-grid">
+
+<!-- ما هو Pivot -->
+<div class="pv-card" data-pv="ما هو Pivot Table الجدول المحوري تعريف">
+  <div class="pv-title">🎯 ما هو Pivot Table؟</div>
+  <div class="pv-desc">الجدول المحوري هو أداة تحليل بيانات في Excel تُلخّص آلاف الصفوف في ثوانٍ بدون معادلات معقدة. هو السلاح الأول لأي محلل بيانات في أي شركة.</div>
+
+  <!-- RAW DATA -->
+  <div style="font-size:.78rem;color:var(--acc2);font-weight:700;margin-bottom:.5rem;">📋 البيانات الخام (قبل التحليل):</div>
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">بيانات_المبيعات.xlsx</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div><div class="xl-col-h">C</div><div class="xl-col-h">D</div><div class="xl-col-h">E</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">التاريخ</div><div class="xl-cell hdr">المنطقة</div><div class="xl-cell hdr">المنتج</div><div class="xl-cell hdr">المندوب</div><div class="xl-cell hdr">الإيراد</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">يناير</div><div class="xl-cell">الشمال</div><div class="xl-cell">لابتوب</div><div class="xl-cell">أحمد</div><div class="xl-cell number">22,500</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">يناير</div><div class="xl-cell">الجنوب</div><div class="xl-cell">طابعة</div><div class="xl-cell">سارة</div><div class="xl-cell number">9,600</div></div>
+    <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell">فبراير</div><div class="xl-cell">الشمال</div><div class="xl-cell">شاشة</div><div class="xl-cell">أحمد</div><div class="xl-cell number">9,600</div></div>
+    <div class="xl-row"><div class="xl-row-num">5</div><div class="xl-cell">فبراير</div><div class="xl-cell">الجنوب</div><div class="xl-cell">لابتوب</div><div class="xl-cell">محمد</div><div class="xl-cell number">13,500</div></div>
+    <div class="xl-row"><div class="xl-row-num">6</div><div class="xl-cell">مارس</div><div class="xl-cell">الشرق</div><div class="xl-cell">طابعة</div><div class="xl-cell">نورة</div><div class="xl-cell number">16,000</div></div>
+    <div class="xl-row"><div class="xl-row-num">7</div><div class="xl-cell" style="color:var(--muted);font-style:italic">...</div><div class="xl-cell" style="color:var(--muted)">1000+ صف</div></div>
+  </div>
+  <div class="xl-tabs-row"><div class="xl-sheet-tab active">المبيعات</div><div class="xl-sheet-tab">Pivot</div></div>
+
+  <div style="text-align:center;padding:.8rem;font-size:1.3rem;color:var(--acc)">↓ بعد Pivot Table ↓</div>
+
+  <!-- PIVOT RESULT -->
+  <div style="font-size:.78rem;color:var(--acc2);font-weight:700;margin-bottom:.5rem;">📊 نتيجة Pivot Table — ملخص فوري:</div>
+  <div class="xl-taskbar"><div class="xl-taskbar-dot red"></div><div class="xl-taskbar-dot yellow"></div><div class="xl-taskbar-dot green"></div><span class="xl-title">Pivot Table — إيرادات حسب المنطقة والمنتج</span></div>
+  <div class="xl-sheet">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h" style="background:#E6F0E6">A</div><div class="xl-col-h" style="background:#E6F0E6">B</div><div class="xl-col-h" style="background:#E6F0E6">C</div><div class="xl-col-h" style="background:#E6F0E6">D</div><div class="xl-col-h" style="background:#FFF3E0">E</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">المنطقة ↓ / المنتج →</div><div class="xl-cell hdr">لابتوب</div><div class="xl-cell hdr">طابعة</div><div class="xl-cell hdr">شاشة</div><div class="xl-cell" style="background:#FFF3E0;font-weight:700;color:#8B4513;">الإجمالي الكلي</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell hdr">الشمال</div><div class="xl-cell result number">22,500</div><div class="xl-cell number">—</div><div class="xl-cell result number">9,600</div><div class="xl-cell" style="background:#FFF9E6;font-weight:700;color:#217346;">32,100</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell hdr">الجنوب</div><div class="xl-cell result number">13,500</div><div class="xl-cell result number">9,600</div><div class="xl-cell number">—</div><div class="xl-cell" style="background:#FFF9E6;font-weight:700;color:#217346;">23,100</div></div>
+    <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell hdr">الشرق</div><div class="xl-cell number">—</div><div class="xl-cell result number">16,000</div><div class="xl-cell number">—</div><div class="xl-cell" style="background:#FFF9E6;font-weight:700;color:#217346;">16,000</div></div>
+    <div class="xl-row" style="background:#E6F7E6"><div class="xl-row-num">5</div><div class="xl-cell" style="font-weight:700;color:#217346">الإجمالي الكلي</div><div class="xl-cell" style="font-weight:700;color:#217346;text-align:right">36,000</div><div class="xl-cell" style="font-weight:700;color:#217346;text-align:right">25,600</div><div class="xl-cell" style="font-weight:700;color:#217346;text-align:right">9,600</div><div class="xl-cell" style="font-weight:900;color:#8B4513;background:#FFF3CD;font-size:.85rem">71,200</div></div>
+  </div>
+  <div class="xl-tabs-row"><div class="xl-sheet-tab">المبيعات</div><div class="xl-sheet-tab active">Pivot Table</div></div>
+</div>
+
+<!-- خطوات الإنشاء -->
+<div class="pv-card" data-pv="خطوات إنشاء Pivot Table كيف أنشئ جدول محوري">
+  <div class="pv-title">🛠️ خطوات إنشاء Pivot Table خطوة بخطوة</div>
+
+  <!-- Step 1: Select Data -->
+  <div style="font-size:.78rem;color:var(--acc5);font-weight:700;margin-bottom:.4rem;">الخطوة 1: تحديد البيانات</div>
+  <div class="xl-sheet" style="margin-bottom:.8rem;">
+    <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div><div class="xl-col-h">C</div></div>
+    <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell selected hdr">المنطقة</div><div class="xl-cell selected hdr">المنتج</div><div class="xl-cell selected hdr">الإيراد</div></div>
+    <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell selected">الشمال</div><div class="xl-cell selected">لابتوب</div><div class="xl-cell selected number">22,500</div></div>
+    <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell selected">الجنوب</div><div class="xl-cell selected">طابعة</div><div class="xl-cell selected number">9,600</div></div>
+    <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell" style="color:var(--muted);font-style:italic" colspan="3">← حدد كل البيانات بـ Ctrl+A</div></div>
+  </div>
+
+  <!-- Step 2: Insert menu visual -->
+  <div style="font-size:.78rem;color:var(--acc5);font-weight:700;margin-bottom:.4rem;">الخطوة 2: إدراج → PivotTable</div>
+  <div class="xl-ribbon" style="border-radius:6px;overflow:hidden;margin-bottom:.8rem;">
+    <div class="xl-ribbon-tabs" style="background:#1A5C38;">
+      <div class="xl-ribbon-tab">الصفحة الرئيسية</div>
+      <div class="xl-ribbon-tab active" style="background:rgba(255,255,255,0.2)">إدراج ← انقر هنا</div>
+      <div class="xl-ribbon-tab">تخطيط الصفحة</div>
+    </div>
+    <div style="background:#217346;padding:8px 12px;display:flex;gap:8px;flex-wrap:wrap;">
+      <div style="background:rgba(255,255,255,0.25);border:2px solid #FCD116;border-radius:6px;padding:6px 12px;text-align:center;cursor:pointer;">
+        <div style="font-size:1.1rem;">📊</div>
+        <div style="font-size:.65rem;color:#fff;font-weight:700;">PivotTable</div>
+        <div style="font-size:.55rem;color:#FCD116;">← انقر هنا</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.1);border-radius:6px;padding:6px 12px;text-align:center;">
+        <div style="font-size:1rem;">📈</div><div style="font-size:.65rem;color:rgba(255,255,255,.7);">مخطط</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.1);border-radius:6px;padding:6px 12px;text-align:center;">
+        <div style="font-size:1rem;">🖼️</div><div style="font-size:.65rem;color:rgba(255,255,255,.7);">صورة</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3: Dialog -->
+  <div style="font-size:.78rem;color:var(--acc5);font-weight:700;margin-bottom:.4rem;">الخطوة 3: نافذة الإعداد</div>
+  <div style="background:#F3F2F1;border:1px solid #D1D1D1;border-radius:6px;padding:12px;margin-bottom:.8rem;font-family:'Calibri',sans-serif;font-size:.75rem;color:#333;">
+    <div style="font-weight:700;font-size:.82rem;margin-bottom:8px;color:#217346;">إنشاء PivotTable</div>
+    <div style="margin-bottom:6px;">📊 <strong>اختر البيانات:</strong> ✅ تحديد جدول أو نطاق — <span style="color:#217346">المبيعات!$A:$E</span></div>
+    <div style="margin-bottom:6px;">📄 <strong>الموقع:</strong> ✅ ورقة عمل جديدة &nbsp;&nbsp; ○ ورقة عمل موجودة</div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">
+      <div style="background:#217346;color:#fff;padding:4px 16px;border-radius:3px;cursor:pointer;">موافق</div>
+      <div style="background:#fff;border:1px solid #999;padding:4px 12px;border-radius:3px;cursor:pointer;">إلغاء</div>
+    </div>
+  </div>
+  <ol class="steps">
+    <li><strong>Ctrl+T:</strong> حوّل بياناتك لـ Table أولاً — يجعل Pivot يتحدث تلقائياً عند إضافة بيانات جديدة.</li>
+    <li><strong>Insert → PivotTable → New Worksheet → OK</strong></li>
+    <li><strong>لوحة الحقول:</strong> اسحب الحقول للمناطق الأربع (سترى التصميم التالي).</li>
+    <li><strong>Alt+F5:</strong> لتحديث البيانات بعد أي تعديل في المصدر.</li>
+  </ol>
+</div>
+
+<!-- الحقول الأربعة -->
+<div class="pv-card" data-pv="الحقول الأربعة Rows Columns Values Filters لوحة الحقول">
+  <div class="pv-title">⚡ لوحة الحقول الأربعة — Field List</div>
+  <div class="pv-desc">هذا هو مركز التحكم في Pivot Table. اسحب الحقول لأي منطقة لتشكيل تقريرك.</div>
+
+  <!-- FIELD LIST VISUAL -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+    <div style="background:#F3F2F1;border:1px solid #D1D1D1;border-radius:8px;padding:12px;font-family:'Calibri',sans-serif;font-size:.75rem;">
+      <div style="font-weight:700;margin-bottom:8px;color:#217346;">📋 قائمة الحقول</div>
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <div style="display:flex;align-items:center;gap:6px;padding:4px;background:#fff;border:1px solid #D1D1D1;border-radius:3px;"><input type="checkbox" checked style="accent-color:#217346"><span>المنطقة</span></div>
+        <div style="display:flex;align-items:center;gap:6px;padding:4px;background:#fff;border:1px solid #D1D1D1;border-radius:3px;"><input type="checkbox" checked style="accent-color:#217346"><span>المنتج</span></div>
+        <div style="display:flex;align-items:center;gap:6px;padding:4px;background:#fff;border:1px solid #D1D1D1;border-radius:3px;"><input type="checkbox" checked style="accent-color:#217346"><span>الإيراد</span></div>
+        <div style="display:flex;align-items:center;gap:6px;padding:4px;background:#fff;border:1px solid #D1D1D1;border-radius:3px;"><input type="checkbox" style="accent-color:#217346"><span>المندوب</span></div>
+        <div style="display:flex;align-items:center;gap:6px;padding:4px;background:#fff;border:1px solid #D1D1D1;border-radius:3px;"><input type="checkbox" style="accent-color:#217346"><span>التاريخ</span></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <div style="background:#E6F0E6;border:1px solid #217346;border-radius:6px;padding:8px;font-size:.73rem;">
+        <div style="font-weight:700;color:#217346;margin-bottom:4px;">🔽 FILTERS (الفلاتر)</div>
+        <div style="background:#fff;border:1px solid #D1D1D1;padding:3px 7px;border-radius:3px;font-family:'Calibri',sans-serif;color:#333;">← اسحب هنا للفلتر العام</div>
+      </div>
+      <div style="background:#FFF9E6;border:1px solid #C07A10;border-radius:6px;padding:8px;font-size:.73rem;">
+        <div style="font-weight:700;color:#C07A10;margin-bottom:4px;">📊 COLUMNS (الأعمدة)</div>
+        <div style="background:#fff;border:1px solid #D1D1D1;padding:3px 7px;border-radius:3px;font-family:'Calibri',sans-serif;color:#333;">المنتج ✕</div>
+      </div>
+      <div style="background:#E6F3FF;border:1px solid #1C60CC;border-radius:6px;padding:8px;font-size:.73rem;">
+        <div style="font-weight:700;color:#1C60CC;margin-bottom:4px;">📋 ROWS (الصفوف)</div>
+        <div style="background:#fff;border:1px solid #D1D1D1;padding:3px 7px;border-radius:3px;font-family:'Calibri',sans-serif;color:#333;">المنطقة ✕</div>
+      </div>
+      <div style="background:#F0E6FF;border:1px solid #6030B0;border-radius:6px;padding:8px;font-size:.73rem;">
+        <div style="font-weight:700;color:#6030B0;margin-bottom:4px;">🔢 VALUES (القيم)</div>
+        <div style="background:#fff;border:1px solid #D1D1D1;padding:3px 7px;border-radius:3px;font-family:'Calibri',sans-serif;color:#333;">مجموع الإيراد ✕</div>
+      </div>
+    </div>
+  </div>
+  <div class="tip" style="margin-top:.8rem;"><strong>💡 تغيير الحساب:</strong> انقر يميناً على القيم في Pivot → "Value Field Settings" → اختر Average أو Max أو Count بدلاً من Sum.</div>
+</div>
+
+<!-- Slicer -->
+<div class="pv-card" data-pv="Slicer سلايسر تصفية بصرية فلتر تفاعلي">
+  <div class="pv-title">🎨 Slicer — أزرار التصفية البصرية</div>
+  <div class="pv-desc">Slicer هو فلتر بصري تفاعلي يجعل تقريرك أكثر احترافية. انقر على أي زر لتصفية Pivot Table فوراً.</div>
+
+  <!-- SLICER VISUAL -->
+  <div style="display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;">
+    <div style="background:#F3F2F1;border:2px solid #217346;border-radius:8px;min-width:130px;">
+      <div style="background:#217346;color:#fff;padding:5px 10px;font-size:.72rem;font-weight:700;display:flex;justify-content:space-between;align-items:center;">
+        <span>المنطقة</span><span style="font-size:.9rem;cursor:pointer;">🔍</span>
+      </div>
+      <div style="padding:6px;display:flex;flex-direction:column;gap:3px;font-family:'Calibri',sans-serif;font-size:.74rem;">
+        <div style="background:#217346;color:#fff;padding:4px 8px;border-radius:3px;cursor:pointer;">الشمال ✓</div>
+        <div style="background:#fff;border:1px solid #D1D1D1;padding:4px 8px;border-radius:3px;cursor:pointer;color:#333;">الجنوب</div>
+        <div style="background:#fff;border:1px solid #D1D1D1;padding:4px 8px;border-radius:3px;cursor:pointer;color:#333;">الشرق</div>
+        <div style="background:#fff;border:1px solid #D1D1D1;padding:4px 8px;border-radius:3px;cursor:pointer;color:#aaa;">الغرب</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:.75rem;color:var(--muted);margin-bottom:.4rem;">← الـ Pivot Table تتحدث فور الضغط على أي منطقة</div>
+      <div class="xl-sheet">
+        <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div><div class="xl-col-h">C</div></div>
+        <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell hdr">الشمال فقط</div><div class="xl-cell hdr">لابتوب</div><div class="xl-cell hdr">شاشة</div></div>
+        <div class="xl-row"><div class="xl-row-num">4</div><div class="xl-cell hdr">الإجمالي</div><div class="xl-cell result">22,500</div><div class="xl-cell result">9,600</div></div>
+      </div>
+    </div>
+  </div>
+  <ol class="steps" style="margin-top:.8rem;">
+    <li><strong>PivotTable Analyze → Insert Slicer</strong></li>
+    <li>اختر الحقول التي تريد أزرار لها (المنطقة، المنتج...)</li>
+    <li>انقر على أي زر لتصفية الـ Pivot فوراً</li>
+    <li>اضغط <strong>Ctrl+انقر</strong> لاختيار أكثر من خيار</li>
+  </ol>
+</div>
+
+<!-- Ribbon Pivot -->
+<div class="pv-card" data-pv="شريط مهام Pivot Table الأدوات Ribbon">
+  <div class="pv-title">🎛️ شريط مهام PivotTable — الأدوات الكاملة</div>
+  <div class="pv-desc">عند النقر داخل Pivot Table يظهر تبويبان إضافيان في الـ Ribbon:</div>
+
+  <div class="xl-ribbon" style="border-radius:8px;overflow:hidden;margin-bottom:1rem;">
+    <div style="background:#2B5797;padding:4px 10px;font-size:.68rem;color:#fff;font-weight:700;">أدوات PivotTable — تظهر عند النقر داخل الجدول المحوري</div>
+    <div class="xl-ribbon-tabs" style="background:#1E3A6E;">
+      <div class="xl-ribbon-tab active">PivotTable Analyze</div>
+      <div class="xl-ribbon-tab">Design</div>
+    </div>
+    <div style="background:#2D4A80;padding:8px 12px;display:flex;gap:6px;flex-wrap:wrap;">
+      <div class="pq-rbtn" title="تحديث البيانات"><span class="ic">🔄</span>Refresh</div>
+      <div class="pq-rbtn" title="تغيير مصدر البيانات"><span class="ic">📊</span>Change Data Source</div>
+      <div class="pq-rbtn" title="إضافة حقل محسوب"><span class="ic">🧮</span>Calculated Field</div>
+      <div class="pq-rbtn" title="إضافة Slicer"><span class="ic">🎛️</span>Insert Slicer</div>
+      <div class="pq-rbtn" title="إضافة Timeline"><span class="ic">📅</span>Insert Timeline</div>
+      <div class="pq-rbtn" title="رسم بياني محوري"><span class="ic">📈</span>PivotChart</div>
+      <div class="pq-rbtn" title="خيارات متقدمة"><span class="ic">⚙️</span>PivotTable Options</div>
+      <div class="pq-rbtn" title="إظهار/إخفاء قائمة الحقول"><span class="ic">📋</span>Field List</div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.78rem;">
+    <div style="background:var(--card2);border:1px solid var(--bdr);border-radius:8px;padding:10px;">
+      <div style="font-weight:700;color:var(--acc);margin-bottom:5px;">🔄 Refresh</div>
+      <p style="color:var(--muted);line-height:1.6;">يُحدّث البيانات عند تغيير المصدر. اختصار: <strong>Alt+F5</strong> أو <strong>Ctrl+Alt+F5</strong> للكل.</p>
+    </div>
+    <div style="background:var(--card2);border:1px solid var(--bdr);border-radius:8px;padding:10px;">
+      <div style="font-weight:700;color:var(--acc2);margin-bottom:5px;">🧮 Calculated Field</div>
+      <p style="color:var(--muted);line-height:1.6;">أضف عموداً محسوباً مثل "هامش الربح%" دون تعديل البيانات الأصلية.</p>
+    </div>
+    <div style="background:var(--card2);border:1px solid var(--bdr);border-radius:8px;padding:10px;">
+      <div style="font-weight:700;color:var(--acc3);margin-bottom:5px;">📈 PivotChart</div>
+      <p style="color:var(--muted);line-height:1.6;">رسم بياني مرتبط بالـ Pivot يتحدث تلقائياً مع كل فلتر أو Slicer تضغطه.</p>
+    </div>
+    <div style="background:var(--card2);border:1px solid var(--bdr);border-radius:8px;padding:10px;">
+      <div style="font-weight:700;color:var(--acc4);margin-bottom:5px;">📅 Timeline</div>
+      <p style="color:var(--muted);line-height:1.6;">فلتر زمني تفاعلي بصري — اسحب لاختيار فترة زمنية بدون كتابة.</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- pv-grid -->
+</div><!-- sec-pv -->
+
+<!-- ══════════════ POWER QUERY SECTION ══════════════ -->
+<div class="sec" id="sec-pq">
+<div class="sec-title">🔄 Power Query — محرك تحضير البيانات</div>
+
+<!-- PQ SEARCH -->
+<div class="pq-search-wrap">
+  <input class="pq-search" id="pqSrch" placeholder="🔍 ابحث في Power Query... مثال: Merge أو تنظيف البيانات أو Append" autocomplete="off" oninput="pqSearch(this.value)" onfocus="pqSearch(this.value)" onblur="setTimeout(()=>document.getElementById('pqSRes').classList.remove('open'),200)">
+  <div class="pq-sr" id="pqSRes"></div>
+</div>
+<div class="pq-detail" id="pqDetail" style="display:none;background:var(--card);border:1px solid rgba(178,127,255,0.4);border-radius:14px;padding:1.3rem;margin-bottom:1.2rem;animation:secFade .3s ease;"></div>
+
+<!-- PQ PIPELINE -->
+<div class="pq-card">
+  <div class="pq-badge">✨ Power Query — ETL Engine</div>
+  <div style="font-size:1.05rem;font-weight:700;margin-bottom:.5rem;">ما هو Power Query؟</div>
+  <div class="pq-desc">Power Query هو محرك ETL (استخراج→تحويل→تحميل) مدمج في Excel. يُسجّل كل خطوة تنظيف كـ Applied Steps ويُكررها تلقائياً بضغطة Refresh.</div>
+  <div class="pq-pipeline">
+    <div class="pq-step"><span class="icon">📥</span><div class="lbl">استيراد</div><div class="sub">CSV, Excel, Web, SQL</div></div>
+    <div class="pq-arrow">→</div>
+    <div class="pq-step"><span class="icon">🔍</span><div class="lbl">معاينة</div><div class="sub">Preview البيانات</div></div>
+    <div class="pq-arrow">→</div>
+    <div class="pq-step"><span class="icon">🧹</span><div class="lbl">تنظيف</div><div class="sub">Remove, Trim, Replace</div></div>
+    <div class="pq-arrow">→</div>
+    <div class="pq-step"><span class="icon">🔄</span><div class="lbl">تحويل</div><div class="sub">Split, Merge, Type</div></div>
+    <div class="pq-arrow">→</div>
+    <div class="pq-step"><span class="icon">📤</span><div class="lbl">تحميل</div><div class="sub">Table أو Pivot</div></div>
+  </div>
+</div>
+
+<!-- PQ RIBBON شريط المهام -->
+<div class="pq-card">
+  <div class="pq-badge">🎛️ شريط مهام Power Query Editor</div>
+  <div style="font-size:1.05rem;font-weight:700;margin-bottom:.5rem;">شريط الأدوات الكامل لـ Power Query</div>
+  <div class="pq-ribbon">
+    <div class="pq-ribbon-bar">
+      <span style="font-size:.9rem;">🔄</span>
+      <span style="font-size:.72rem;color:#fff;font-weight:700;">Power Query Editor — أكاديمية عصام.xlsx</span>
+    </div>
+    <div class="pq-ribbon-tabs">
+      <div class="pq-ribbon-tab active" onclick="switchPQTab('home',this)">Home</div>
+      <div class="pq-ribbon-tab" onclick="switchPQTab('transform',this)">Transform</div>
+      <div class="pq-ribbon-tab" onclick="switchPQTab('add',this)">Add Column</div>
+      <div class="pq-ribbon-tab" onclick="switchPQTab('view',this)">View</div>
+    </div>
+    <div class="pq-ribbon-body" id="pqRibbon">
+      <div class="pq-rbtn" title="إغلاق وتحميل النتيجة"><span class="ic">📤</span>Close & Load</div>
+      <div class="pq-rbtn" title="تحديث الاستعلام"><span class="ic">🔄</span>Refresh Preview</div>
+      <div class="pq-rbtn" title="خصائص الاستعلام"><span class="ic">⚙️</span>Properties</div>
+      <div class="pq-rbtn" title="دمج جدولين بعمود مشترك"><span class="ic">🔗</span>Merge Queries</div>
+      <div class="pq-rbtn" title="إضافة جداول فوق بعض"><span class="ic">📎</span>Append Queries</div>
+      <div class="pq-rbtn" title="حذف صفوف"><span class="ic">🗑️</span>Remove Rows</div>
+      <div class="pq-rbtn" title="فرز البيانات"><span class="ic">↕️</span>Sort</div>
+      <div class="pq-rbtn" title="تصفية البيانات"><span class="ic">🔽</span>Filter</div>
+    </div>
+  </div>
+  <div style="font-size:.75rem;color:var(--muted);margin-top:.5rem;" id="pqRibbonHint">💡 انقر على أي تبويب لرؤية أدوات Power Query التفصيلية</div>
+</div>
+
+<!-- PQ EDITOR VISUAL -->
+<div class="pq-card">
+  <div class="pq-badge">🖥️ واجهة Power Query Editor</div>
+  <div style="font-size:1.05rem;font-weight:700;margin-bottom:.8rem;">هكذا تبدو واجهة Power Query بعد فتحها</div>
+
+  <!-- PQ Interface -->
+  <div style="background:#1E2D40;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);">
+    <!-- Top bar -->
+    <div style="background:#2B3E55;padding:5px 12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,0.1);">
+      <span style="font-size:.72rem;color:rgba(255,255,255,.7);font-weight:600;">Power Query Editor</span>
+      <span style="margin-right:auto;font-size:.65rem;color:rgba(255,255,255,.4);">أكاديمية عصام</span>
+    </div>
+    <!-- Main layout -->
+    <div style="display:grid;grid-template-columns:160px 1fr 180px;min-height:200px;">
+      <!-- Left: Queries -->
+      <div style="background:#16222E;border-left:1px solid rgba(255,255,255,0.08);padding:8px;">
+        <div style="font-size:.65rem;color:rgba(255,255,255,.4);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;">الاستعلامات</div>
+        <div style="background:rgba(0,212,170,0.15);border-right:2px solid var(--acc);padding:4px 8px;border-radius:3px;font-size:.72rem;color:var(--acc);cursor:pointer;">📊 المبيعات</div>
+        <div style="padding:4px 8px;font-size:.72rem;color:rgba(255,255,255,.5);cursor:pointer;margin-top:2px;">📋 الموظفون</div>
+        <div style="padding:4px 8px;font-size:.72rem;color:rgba(255,255,255,.5);cursor:pointer;margin-top:2px;">🔗 مدمج</div>
+      </div>
+      <!-- Center: Data Preview -->
+      <div style="padding:8px;overflow:auto;">
+        <div style="font-size:.65rem;color:rgba(255,255,255,.4);margin-bottom:5px;">معاينة البيانات</div>
+        <table style="width:100%;border-collapse:collapse;font-size:.68rem;">
+          <thead><tr style="background:rgba(255,255,255,0.08);">
+            <th style="padding:4px 8px;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,0.07);text-align:right;">المنطقة <span style="color:#888;font-size:.6rem;">ABC</span></th>
+            <th style="padding:4px 8px;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,0.07);">المنتج <span style="color:#888;font-size:.6rem;">ABC</span></th>
+            <th style="padding:4px 8px;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,0.07);">الإيراد <span style="color:#888;font-size:.6rem;">123</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><td style="padding:3px 8px;border:1px solid rgba(255,255,255,0.05);color:rgba(255,255,255,.8);">الشمال</td><td style="padding:3px 8px;border:1px solid rgba(255,255,255,0.05);color:rgba(255,255,255,.8);">لابتوب</td><td style="padding:3px 8px;border:1px solid rgba(255,255,255,0.05);color:rgba(255,255,255,.8);text-align:right;">22,500</td></tr>
+            <tr style="background:rgba(255,255,255,0.03)"><td style="padding:3px 8px;border:1px solid rgba(255,255,255,0.05);color:rgba(255,255,255,.8);">الجنوب</td><td style="padding:3px 8px;border:1px solid rgba(255,255,255,0.05);color:rgba(255,255,255,.8);">طابعة</td><td style="padding:3px 8px;border:1px solid rgba(255,255,255,0.05);color:rgba(255,255,255,.8);text-align:right;">9,600</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- Right: Applied Steps -->
+      <div style="background:#16222E;border-right:1px solid rgba(255,255,255,0.08);padding:8px;">
+        <div style="font-size:.65rem;color:rgba(255,255,255,.4);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;">Applied Steps</div>
+        <div style="display:flex;flex-direction:column;gap:3px;">
+          <div style="display:flex;align-items:center;gap:4px;font-size:.67rem;color:rgba(255,255,255,.7);cursor:pointer;padding:3px 5px;border-radius:3px;background:rgba(255,255,255,0.05);">⚙️ Source</div>
+          <div style="display:flex;align-items:center;gap:4px;font-size:.67rem;color:rgba(255,255,255,.7);cursor:pointer;padding:3px 5px;border-radius:3px;background:rgba(255,255,255,0.05);">🔤 Changed Type</div>
+          <div style="display:flex;align-items:center;gap:4px;font-size:.67rem;color:rgba(255,255,255,.7);cursor:pointer;padding:3px 5px;border-radius:3px;background:rgba(255,255,255,0.05);">🗑️ Removed Rows</div>
+          <div style="display:flex;align-items:center;gap:4px;font-size:.67rem;color:var(--acc);cursor:pointer;padding:3px 5px;border-radius:3px;background:rgba(0,212,170,0.1);">✅ Filtered Rows ←</div>
+        </div>
+      </div>
+    </div>
+    <!-- Bottom bar -->
+    <div style="background:#16222E;border-top:1px solid rgba(255,255,255,0.08);padding:4px 12px;font-size:.65rem;color:rgba(255,255,255,.4);">
+      5 عمود، 1,247 صف | تم تحميله قبل 2 دقيقة
+    </div>
+  </div>
+  <div class="tip" style="margin-top:.8rem;"><strong>💡 Applied Steps:</strong> كل خطوة تنظيف تُسجَّل هنا تلقائياً — انقر على أي خطوة للرجوع إليها، أو احذفها بـ X.</div>
+</div>
+
+<!-- Merge -->
+<div class="pq-card">
+  <div class="pq-badge">🔗 Merge Queries</div>
+  <div style="font-size:1.05rem;font-weight:700;margin-bottom:.5rem;">دمج جدولين — مثل VLOOKUP لكن أقوى</div>
+  <div class="pq-desc">Merge يربط جدولين بعمود مشترك. الفرق عن VLOOKUP: يعمل مع ملايين الصفوف، لا معادلات، يتحدث تلقائياً.</div>
+
+  <!-- MERGE VISUAL -->
+  <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:1rem 0;">
+    <div>
+      <div style="font-size:.72rem;color:var(--acc);font-weight:700;margin-bottom:4px;">جدول 1: الموظفون</div>
+      <div class="xl-sheet">
+        <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div></div>
+        <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">الكود</div><div class="xl-cell hdr">الاسم</div></div>
+        <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell selected">E001</div><div class="xl-cell">أحمد</div></div>
+        <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell selected">E002</div><div class="xl-cell">سارة</div></div>
+      </div>
+    </div>
+    <div style="text-align:center;color:var(--acc4);font-size:1.5rem;">🔗</div>
+    <div>
+      <div style="font-size:.72rem;color:var(--acc2);font-weight:700;margin-bottom:4px;">جدول 2: الرواتب</div>
+      <div class="xl-sheet">
+        <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div></div>
+        <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">الكود</div><div class="xl-cell hdr">الراتب</div></div>
+        <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell selected">E001</div><div class="xl-cell number">8,500</div></div>
+        <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell selected">E002</div><div class="xl-cell number">12,000</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;font-size:1.2rem;color:var(--acc);">↓ بعد Merge ↓</div>
+  <div style="margin-top:.6rem;">
+    <div class="xl-sheet">
+      <div class="xl-col-headers"><div class="xl-row-col"></div><div class="xl-col-h">A</div><div class="xl-col-h">B</div><div class="xl-col-h">C</div></div>
+      <div class="xl-row"><div class="xl-row-num">1</div><div class="xl-cell hdr">الكود</div><div class="xl-cell hdr">الاسم</div><div class="xl-cell hdr">الراتب</div></div>
+      <div class="xl-row"><div class="xl-row-num">2</div><div class="xl-cell">E001</div><div class="xl-cell">أحمد</div><div class="xl-cell result number">8,500</div></div>
+      <div class="xl-row"><div class="xl-row-num">3</div><div class="xl-cell">E002</div><div class="xl-cell">سارة</div><div class="xl-cell result number">12,000</div></div>
+    </div>
+  </div>
+  <ol class="steps" style="margin-top:.8rem;">
+    <li><strong>Home → Merge Queries as New</strong></li>
+    <li>اختر الجدول الثاني، انقر عمود الربط في كلاهما</li>
+    <li>اختر Left Outer (الأكثر استخداماً)</li>
+    <li>انقر سهم التوسيع ↗ في العمود الجديد</li>
+    <li><strong>Close & Load</strong></li>
+  </ol>
+</div>
+
+</div><!-- sec-pq -->
+
+<!-- ══════════════ QUIZ SECTION ══════════════ -->
+<div class="sec" id="sec-qz">
+<div class="quiz-wrap">
+<div style="text-align:center;margin-bottom:1.5rem;">
+  <h2 style="font-family:'Tajawal',sans-serif;font-size:1.8rem;font-weight:900;margin-bottom:.5rem;">🎯 اختبر مهاراتك في Excel</h2>
+  <p style="color:var(--muted);font-size:.88rem;">بنك يضم <strong style="color:var(--acc);">300 سؤال</strong> مقسّم على <strong style="color:var(--acc2);">3 مستويات تدريجية</strong> — أكمل كل مستوى واحصل على شهادتك الرسمية باسمك من أكاديمية عصام!</p>
+  <div id="qzXpBar" style="display:flex;justify-content:center;gap:14px;margin-top:.8rem;flex-wrap:wrap;">
+    <span style="background:var(--card2);border:1px solid var(--bdr);padding:4px 14px;border-radius:20px;font-size:.75rem;color:var(--acc2);font-weight:700;">⭐ نقاط الخبرة: <span id="xpVal">0</span> XP</span>
+    <span style="background:var(--card2);border:1px solid var(--bdr);padding:4px 14px;border-radius:20px;font-size:.75rem;color:var(--acc4);font-weight:700;">🏅 الأوسمة: <span id="badgeVal">0</span></span>
+  </div>
+</div>
+
+<!-- ══════════════ LEVEL PICKER (3 مستويات) ══════════════ -->
+<div class="level-picker" id="levelPicker">
+  <div class="level-card" data-level="beginner" onclick="startQuizLevel('beginner')">
+    <div class="level-icon">🌱</div>
+    <div class="level-title">مستوى مبتدئ</div>
+    <div class="level-desc">أساسيات الدوال والمنطق<br>أسئلة 1 – 100 من البنك</div>
+    <div class="level-badge">50 سؤال · شهادة مبتدئ</div>
+  </div>
+  <div class="level-card" data-level="intermediate" onclick="startQuizLevel('intermediate')">
+    <div class="level-icon">📈</div>
+    <div class="level-title">مستوى متوسط</div>
+    <div class="level-desc">البحث، Power Query، DAX<br>أسئلة 100 – 200 من البنك</div>
+    <div class="level-badge">50 سؤال · شهادة متوسط</div>
+  </div>
+  <div class="level-card" data-level="pro" onclick="startQuizLevel('pro')">
+    <div class="level-icon">🏆</div>
+    <div class="level-title">مستوى محترف</div>
+    <div class="level-desc">Pivot Table، حالات تطبيقية معقدة<br>أسئلة 200 – 300 من البنك</div>
+    <div class="level-badge">50 سؤال · شهادة محترف</div>
+  </div>
+</div>
+
+<div class="qz-prog-bar"><div class="qz-prog-fill" id="qzProg" style="width:5%"></div></div>
+
+<!-- DYNAMIC QUIZ CARD (مولّد بالكامل عبر JavaScript من بنك الـ300 سؤال) -->
+<div id="qzContainer" style="display:none;"></div>
+
+<!-- SCORE CARD -->
+<div class="score-card" id="scoreCard">
+  <div class="score-circle" id="scoreCircle"></div>
+  <h2 id="scoreTitle" style="font-family:'Tajawal',sans-serif;font-size:1.5rem;font-weight:900;margin-bottom:.5rem;"></h2>
+  <p id="scoreMsg" style="color:var(--muted);font-size:.9rem;line-height:1.8;max-width:500px;margin:0 auto 1.5rem;"></p>
+  <div style="background:var(--card2);border-radius:10px;padding:1rem;margin-bottom:1.5rem;display:flex;justify-content:space-around;text-align:center;">
+    <div><div id="sC" style="font-size:1.5rem;font-weight:900;color:#98C379;font-family:'Tajawal',sans-serif;"></div><div style="font-size:.72rem;color:var(--muted);">صحيحة</div></div>
+    <div><div id="sW" style="font-size:1.5rem;font-weight:900;color:var(--acc3);font-family:'Tajawal',sans-serif;"></div><div style="font-size:.72rem;color:var(--muted);">خاطئة</div></div>
+    <div><div id="sP" style="font-size:1.5rem;font-weight:900;color:var(--acc2);font-family:'Tajawal',sans-serif;"></div><div style="font-size:.72rem;color:var(--muted);">النسبة</div></div>
+  </div>
+  <button class="qz-btn" onclick="openCertModal()" style="margin:0 6px 10px;background:linear-gradient(135deg,#F5A623,#E85D75);">🎓 احصل على شهادتك</button><br>
+  <button class="qz-btn" onclick="resetQ()" style="margin:0 6px;">🔄 إعادة هذا المستوى</button>
+  <button class="qz-btn sec" onclick="backToLevelPicker()" style="margin:0 6px;">📋 اختر مستوى آخر</button>
+</div>
+
+</div><!-- quiz-wrap -->
+
+<!-- ══════════════ CERTIFICATE MODAL ══════════════ -->
+<div class="cert-modal-overlay" id="certModalOverlay">
+  <div class="cert-modal">
+    <div id="certFormStep">
+      <h3 style="font-family:'Tajawal',sans-serif;font-weight:900;margin-bottom:.4rem;">🎓 احصل على شهادتك</h3>
+      <p style="color:var(--muted);font-size:.85rem;margin-bottom:1rem;">أدخل اسمك الكامل بالضبط كما تريده أن يظهر على الشهادة الرسمية</p>
+      <input type="text" id="certNameInput" placeholder="اكتب اسمك الكامل هنا" class="cert-input" maxlength="60">
+      <div class="cert-modal-actions">
+        <button class="qz-btn" onclick="generateCertificate()">✅ إنشاء الشهادة</button>
+        <button class="qz-btn sec" onclick="closeCertModal()">إلغاء</button>
+      </div>
+    </div>
+    <div id="certViewStep" style="display:none;">
+      <div class="cert-paper" id="certPaper">
+        <div class="cert-corner tl"></div><div class="cert-corner tr"></div><div class="cert-corner bl"></div><div class="cert-corner br"></div>
+        <div class="cert-seal">🏅</div>
+        <div class="cert-org">أكاديمية عصام لاحتراف الإكسل</div>
+        <div class="cert-heading">شهادة إتمام مستوى</div>
+        <div class="cert-level-tag" id="certLevel"></div>
+        <div class="cert-sub">تشهد الأكاديمية بأن</div>
+        <div class="cert-name" id="certName"></div>
+        <div class="cert-sub">قد اجتاز بنجاح اختبار هذا المستوى بنسبة</div>
+        <div class="cert-score" id="certScore"></div>
+        <div class="cert-footer">
+          <div class="cert-date-block"><div class="cert-line"></div><span id="certDate"></span><div style="font-size:.68rem;color:var(--muted);margin-top:3px;">تاريخ الإصدار</div></div>
+          <div class="cert-stamp">✅<br><span style="font-size:.62rem;">ختم معتمد<br>أكاديمية عصام</span></div>
+        </div>
+      </div>
+      <div class="cert-modal-actions">
+        <button class="qz-btn" onclick="printCertificate()">🖨️ طباعة / حفظ PDF</button>
+        <button class="qz-btn sec" onclick="closeCertModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- sec-qz -->
+<!-- ══════════════ FINANCIAL DASHBOARD SECTION ══════════════ -->
+<div class="sec" id="sec-dash">
+<div style="text-align:center;margin-bottom:1.2rem;">
+  <h2 style="font-family:'Tajawal',sans-serif;font-size:1.8rem;font-weight:900;margin-bottom:.5rem;">📈 لوحة التحكم المالية والتحليل الذكي</h2>
+  <p style="color:var(--muted);font-size:.88rem;max-width:700px;margin:0 auto;">مؤشرات أداء حية محسوبة فعلياً (NPV، IRR، هامش الربح، توقع النمو) — جرّب بياناتك الخاصة بدلاً من البيانات الافتراضية.</p>
+</div>
+
+<div class="dash-toggle">
+  <button id="dashBtnMock" class="active" onclick="dashSetMode('mock')">📊 بيانات افتراضية (شركة تجريبية)</button>
+  <button id="dashBtnCustom" onclick="dashSetMode('custom')">✏️ بياناتي الخاصة</button>
+</div>
+
+<div class="kpi-grid" id="kpiGrid"></div>
+
+<div class="dash-grid-2">
+  <div class="chart-box">
+    <h3>الإيرادات مقابل التكاليف الشهرية</h3>
+    <div class="chart-wrap"><canvas id="chartRevCost"></canvas></div>
+  </div>
+  <div class="chart-box">
+    <h3>صافي الربح الشهري</h3>
+    <div class="chart-wrap"><canvas id="chartProfit"></canvas></div>
+  </div>
+</div>
+
+<div class="chart-box" id="customDataBox" style="display:none;">
+  <h3>✏️ عدّل بياناتك الشهرية (إيراد وتكلفة كل شهر بالآلاف)</h3>
+  <div class="dash-scroll">
+    <table class="custom-data-table">
+      <thead><tr><th>الشهر</th><th>الإيراد</th><th>التكلفة</th></tr></thead>
+      <tbody id="customDataBody"></tbody>
+    </table>
+  </div>
+  <div style="text-align:center;margin-top:1rem;display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;">
+    <button class="btn-primary" onclick="dashRecalc()">🔄 تحديث لوحة التحكم</button>
+    <button class="btn-primary" style="background:#217346;" onclick="dashExportExcel()">📗 تصدير إلى Excel</button>
+  </div>
+  <p style="text-align:center;color:var(--muted);font-size:.74rem;margin-top:.5rem;">💡 لوحة التحكم تتحدّث الآن تلقائياً بمجرد كتابتك في أي خانة، والزر الأخضر يحمّل بياناتك كملف Excel حقيقي (.xlsx) فوراً.</p>
+</div>
+
+<div class="chart-box" style="font-size:.85rem;color:var(--muted);line-height:1.9;">
+  <h3 style="color:var(--txt);">🗂️ دليل المخططات: أي مخطط تستخدم ومتى؟</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:.6rem;">
+    <div style="background:var(--card2);border:1px solid var(--bdr);border-radius:10px;padding:.9rem;">
+      <strong style="color:var(--acc);">📈 مخطط خطي (Line) — الإيراد مقابل التكلفة</strong><br>
+      يُستخدم لعرض <b>اتجاه</b> رقمين أو أكثر عبر الزمن (شهر بعد شهر). أفضل استخدام: متابعة نمو الإيرادات أو ملاحظة أي شهر ارتفعت فيه التكلفة بشكل غير طبيعي مقارنة بالإيراد.
+    </div>
+    <div style="background:var(--card2);border:1px solid var(--bdr);border-radius:10px;padding:.9rem;">
+      <strong style="color:var(--acc2);">📊 مخطط أعمدة (Bar) — صافي الربح الشهري</strong><br>
+      الأفضل لعرض <b>قيم منفصلة قابلة للمقارنة</b> شهراً بشهر، خصوصاً عندما تريد إبراز الفرق بين ربح وخسارة (الأعمدة الحمراء تحت الصفر تلفت الانتباه فوراً لأي شهر خاسر).
+    </div>
+    <div style="background:var(--card2);border:1px solid var(--bdr);border-radius:10px;padding:.9rem;">
+      <strong style="color:var(--acc4);">🥧 مخطط دائري (Pie) — الأنسب لتوزيع نسب مئوية</strong><br>
+      استخدمه فقط عندما تريد إظهار "حصة كل جزء من الكل" (مثل مساهمة كل فرع من إجمالي المبيعات)، ولا يُنصح به لمقارنة الاتجاه الزمني لأنه لا يُظهر التغيّر عبر الوقت بوضوح.
+    </div>
+    <div style="background:var(--card2);border:1px solid var(--bdr);border-radius:10px;padding:.9rem;">
+      <strong style="color:var(--acc3);">📉 مخطط مساحي (Area)</strong><br>
+      نسخة معززة من الخطي تُظهر أيضاً <b>حجم</b> الفرق المتراكم بين خطين (مثل الفجوة بين الإيراد والتكلفة)، ومفيد لإبراز اتساع الهامش بصرياً وليس فقط اتجاهه.
+    </div>
+  </div>
+  <p style="margin-top:.8rem;">🎯 <b>قاعدة عملية سريعة:</b> إن كان سؤالك "كيف تغيّر الرقم عبر الزمن؟" اختر خطي. إن كان "أي عنصر يفوز على الآخر؟" اختر أعمدة. إن كان "كيف تتوزع النسب داخل كل؟" اختر دائري.</p>
+</div>
+
+<div class="chart-box" style="font-size:.82rem;color:var(--muted);line-height:1.9;">
+  <h3 style="color:var(--txt);">💡 كيف تُحسب هذه المؤشرات؟</h3>
+  <strong style="color:var(--acc);">NPV (صافي القيمة الحالية):</strong> نخصم صافي ربح كل شهر بمعدل خصم سنوي 10% (تحويله لمعدل شهري)، ثم نجمعها ونطرح الاستثمار الأولي المفترض. نتيجة موجبة تعني أن المشروع يضيف قيمة حقيقية بعد احتساب تكلفة الفرصة البديلة.<br><br>
+  <strong style="color:var(--acc2);">IRR (معدل العائد الداخلي):</strong> يُحسب عددياً بطريقة التنصيف الثنائي (Bisection) لإيجاد معدل الخصم الذي يجعل NPV = صفر بالضبط، ثم يُحوَّل لمعدل سنوي مكافئ.<br><br>
+  <strong style="color:var(--acc4);">توقع النمو:</strong> يعتمد على انحدار خطي بسيط (Linear Regression) على بيانات الإيرادات الشهرية الفعلية لتقدير قيمة الشهر القادم.
+</div>
+
+</div><!-- sec-dash -->
+
+</div><!-- main -->
+
+<footer>
+  <div class="ft-logo">أكاديمية <span>عصام</span></div>
+  <div class="ft-text">
+    جميع الحقوق محفوظة © 2026 · أكاديمية عصام<br>
+    المرجع الأول لتعلم Excel وتحليل البيانات بالعربية
+  </div>
+  <div class="ft-contact">
+    <span style="color:var(--muted);">تواصل معنا مباشرة:</span>
+    <a href="https://www.facebook.com/share/1EEhjdaLPw/" target="_blank" rel="noopener" class="ft-fb" aria-label="صفحتنا على فيسبوك">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M22 12.06C22 6.51 17.52 2 12 2S2 6.51 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.45 2.91h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94Z"/></svg>
+      <span>صفحتنا على فيسبوك</span>
+    </a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
